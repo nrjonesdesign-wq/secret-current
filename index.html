@@ -636,7 +636,8 @@ const N=[
 ["samosa", "Jason Samosa", "ufo", "Former preacher turned UFO-history researcher"],
 ["hampton", "Fred Hampton", "counter", "Illinois Black Panther chairman; killed in a police raid at 21, 1969"],
 ["oneal", "William O'Neal", "intel", "FBI informant inside the Chicago Panthers; drew Hampton's floor plan"],
-["hanrahan", "Edward Hanrahan", "intel", "Cook County State's Attorney whose unit ran the Hampton raid"]
+["hanrahan", "Edward Hanrahan", "intel", "Cook County State's Attorney whose unit ran the Hampton raid"],
+["pynchon", "Thomas Pynchon", "strange", "Reclusive novelist of the V-2, paranoia and the secret state; Gravity's Rainbow"]
 ].map(([id,label,g,about])=>({id,label,g,about}));
 const W='https://en.wikipedia.org/wiki/';
 const E=[
@@ -1538,7 +1539,14 @@ const E=[
 ["oneal", "hampton", "d", "O'Neal, Hampton's head of security, drew the FBI a floor plan of the apartment marking where Hampton slept. Hampton was shot dead in that bed. Independent toxicology found a barbiturate in his blood; that O'Neal dosed him is the strong inference, not a witnessed act.", "https://peopleslawoffice.com/?p=2163"],
 ["oneal", "cointelpro", "d", "The FBI's Racial Matters squad recruited O'Neal in 1968; after the raid Hoover approved a $300 bonus for him.", "https://peopleslawoffice.com/?p=2163"],
 ["hanrahan", "hampton", "d", "Hanrahan's men raided the apartment on Dec. 4, 1969 and called it a shootout. A federal grand jury found police fired 83 to 90 shots and the Panthers at most one.", "https://www.thenation.com/article/society/was-fred-hampton-executed/tnamp/"],
-["hanrahan", "cointelpro", "d", "In 1979 the Seventh Circuit threw out the directed verdicts for the FBI agents, O'Neal and Hanrahan's men, sent the conspiracy claims back for trial, and found the FBI had suppressed its Panther files. The city, county and federal government settled for $1.85 million in 1982.", "https://law.justia.com/cases/federal/appellate-courts/F2/600/600/231409/"]
+["hanrahan", "cointelpro", "d", "In 1979 the Seventh Circuit threw out the directed verdicts for the FBI agents, O'Neal and Hanrahan's men, sent the conspiracy claims back for trial, and found the FBI had suppressed its Panther files. The city, county and federal government settled for $1.85 million in 1982.", "https://law.justia.com/cases/federal/appellate-courts/F2/600/600/231409/"],
+["pynchon", "vonbraun", "d", "Gravity's Rainbow (1973) centers on the V-2 and opens with an epigraph from a von Braun pamphlet: \"Nature does not know extinction; all it knows is transformation.\"", "https://en.wikipedia.org/wiki/Gravity%27s_Rainbow"],
+["pynchon", "contractors", "d", "From 1960 to 1962 Pynchon was a technical writer at Boeing in Seattle, compiling safety articles for the newsletter of the Bomarc air-defense missile. Boeing became Yoyodyne in V. and The Crying of Lot 49.", "https://en.wikipedia.org/wiki/Thomas_Pynchon"],
+["pynchon", "paperclip", "d", "Gravity's Rainbow follows the Allied scramble at war's end for the V-2, its parts and its German engineers, the race Paperclip won.", "https://en.wikipedia.org/wiki/Gravity%27s_Rainbow"],
+["pynchon", "cointelpro", "d", "Vineland (1990) is a novel of the federal war on the 1960s left, run by a prosecutor who turns radicals into informants. Paul Thomas Anderson adapted it as One Battle After Another (2025).", "https://en.wikipedia.org/wiki/Vineland"],
+["pynchon", "mkultra", "d", "In The Crying of Lot 49 (1966), Dr. Hilarius, a former Nazi camp doctor, runs an LSD experiment on suburban housewives. Fiction written while the CIA's real drug programs were still secret.", "https://en.wikipedia.org/wiki/The_Crying_of_Lot_49"],
+["pynchon", "manson", "d", "Inherent Vice (2009) is a stoner detective story set in Los Angeles in 1970, with the Manson trial hanging over it.", "https://en.wikipedia.org/wiki/Inherent_Vice"],
+["pynchon", "pkd", "p", "Critics treat Pynchon and Philip K. Dick as the two founders of \"paranoid fiction\", novels in which conspiracy is the shape of reality. A shared mode, not a documented contact.", "https://en.wikipedia.org/wiki/Paranoid_fiction"]
 ].map(([s,t,tier,note,src])=>({source:s,target:t,tier,note,src}));
 
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
