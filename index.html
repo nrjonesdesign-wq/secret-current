@@ -633,7 +633,10 @@ const N=[
 ["teller", "Edward Teller", "intel", "Hydrogen bomb physicist; champion of SDI"],
 ["reagan", "Ronald Reagan", "intel", "US president 1981 to 1989; launched SDI"],
 ["sekret", "Sekret Machines", "ufo", "Tom DeLonge's UFO book series, 2016 on"],
-["samosa", "Jason Samosa", "ufo", "Former preacher turned UFO-history researcher"]
+["samosa", "Jason Samosa", "ufo", "Former preacher turned UFO-history researcher"],
+["hampton", "Fred Hampton", "counter", "Illinois Black Panther chairman; killed in a police raid at 21, 1969"],
+["oneal", "William O'Neal", "intel", "FBI informant inside the Chicago Panthers; drew Hampton's floor plan"],
+["hanrahan", "Edward Hanrahan", "intel", "Cook County State's Attorney whose unit ran the Hampton raid"]
 ].map(([id,label,g,about])=>({id,label,g,about}));
 const W='https://en.wikipedia.org/wiki/';
 const E=[
@@ -1529,7 +1532,13 @@ const E=[
 ["fireballs", "bluebook", "d", "Ruppelt, who ran Blue Book, gives the fireballs and Project Twinkle a chapter in his 1956 report.", "https://en.wikipedia.org/wiki/The_Report_on_Unidentified_Flying_Objects"],
 ["fireballs", "nazi", "s", "At the 16 February 1949 Los Alamos conference the AEC's Mr Newburger asked whether the Germans had been experimenting with anything connected; LaPaz answered that \"they had the so-called stations in space\", then told Commander Mandelkorn he had no knowledge of experiments. The words are in the transcript. Time and Life had reported German \"sun gun\" space-station plans in July 1945, the likely referent. Michael Salla reads it as proof of a German breakaway space program; nothing in the record supports that.", "https://project1947.com/gfb/cap21649.html"],
 ["teller", "nukes", "d", "Teller worked on the Manhattan Project, drove the hydrogen bomb and co-founded Lawrence Livermore.", "https://en.wikipedia.org/wiki/Edward_Teller"],
-["reagan", "teller", "d", "Reagan's diary for June 11, 1985 records lunch with five space scientists, then a Teller briefing on missile-defense research.", "https://www.reaganfoundation.org/ronald-reagan/white-house-diaries/diary-entry-06111985"]
+["reagan", "teller", "d", "Reagan's diary for June 11, 1985 records lunch with five space scientists, then a Teller briefing on missile-defense research.", "https://www.reaganfoundation.org/ronald-reagan/white-house-diaries/diary-entry-06111985"],
+["hampton", "newleft", "d", "Hampton chaired the Illinois Black Panther Party and built Chicago's multiracial Rainbow Coalition.", "https://en.wikipedia.org/wiki/Fred_Hampton"],
+["hampton", "cointelpro", "d", "The FBI tapped his mother's phone in 1968 and put him on its Agitator Index as a \"key militant leader\", a COINTELPRO target.", "https://en.wikipedia.org/wiki/Fred_Hampton"],
+["oneal", "hampton", "d", "O'Neal, Hampton's head of security, drew the FBI a floor plan of the apartment marking where Hampton slept. Hampton was shot dead in that bed. Independent toxicology found a barbiturate in his blood; that O'Neal dosed him is the strong inference, not a witnessed act.", "https://peopleslawoffice.com/?p=2163"],
+["oneal", "cointelpro", "d", "The FBI's Racial Matters squad recruited O'Neal in 1968; after the raid Hoover approved a $300 bonus for him.", "https://peopleslawoffice.com/?p=2163"],
+["hanrahan", "hampton", "d", "Hanrahan's men raided the apartment on Dec. 4, 1969 and called it a shootout. A federal grand jury found police fired 83 to 90 shots and the Panthers at most one.", "https://www.thenation.com/article/society/was-fred-hampton-executed/tnamp/"],
+["hanrahan", "cointelpro", "d", "In 1979 the Seventh Circuit threw out the directed verdicts for the FBI agents, O'Neal and Hanrahan's men, sent the conspiracy claims back for trial, and found the FBI had suppressed its Panther files. The city, county and federal government settled for $1.85 million in 1982.", "https://law.justia.com/cases/federal/appellate-courts/F2/600/600/231409/"]
 ].map(([s,t,tier,note,src])=>({source:s,target:t,tier,note,src}));
 
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
