@@ -60,7 +60,7 @@ function drawPaths(){
  const pa=document.getElementById('pa'),pb=document.getElementById('pb');
  if(!pa.options.length){const o=N.slice().sort((a,b)=>a.label.localeCompare(b.label)).map(n=>`<option value="${esc(n.id)}">${esc(n.label)}</option>`).join('');pa.innerHTML=o;pb.innerHTML=o;
   pa.value=byId[state.sel]?state.sel:(byId.parsons?'parsons':N[0].id);
-  pb.value=pa.value!=='thiel'&&byId.thiel?'thiel':(byId.vallee&&pa.value!=='vallee'?'vallee':N.find(n=>n.id!==pa.value).id)}
+  pb.value=byId.vallee&&pa.value!=='vallee'?'vallee':(byId.crowley&&pa.value!=='crowley'?'crowley':N.find(n=>n.id!==pa.value).id)}
  const a=pa.value,b=pb.value,out=document.getElementById('pout');
  PATHS=[];
  if(a===b){out.innerHTML='<p class="note">Pick two different names.</p>';return}
