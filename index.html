@@ -135,6 +135,14 @@ td.tier{white-space:nowrap}
 .mp-bar{position:relative}.mp-bar::after{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--rule)}
 .mp-bar i{position:absolute;left:0;top:7px;height:2px;width:0;background:var(--meta);z-index:1}
 .mp-time{font:400 11px "JetBrains Mono","Courier New",monospace;color:var(--mute);min-width:5ch;text-align:right}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:18px}
+.gcards .grp{border:1.5px solid var(--ink);padding:16px 18px;background:var(--panel)}
+.gcards .grp h2{font-size:clamp(18px,3vw,22px);margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.gcards .grp ul{list-style:none;padding:0;margin:10px 0 14px}.gcards .grp li{margin:0;padding:0}
+.gcards .grp li button{background:none;border:0;padding:6px 0;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+.gcards .ghl{margin-top:4px}
+.gcards .grp+.grp{margin-top:0;padding-top:16px;border-top:1.5px solid var(--ink)}
+@media (max-width:480px){.views button{font-size:10.5px;letter-spacing:.02em}.band.views{gap:6px}}
 .ep-player{border:1.5px solid var(--ink);padding:18px clamp(14px,3vw,24px) 20px;max-width:760px;background:var(--panel)}
 .ep-player .lbl{margin:0 0 6px}.ep-player h3.lbl{margin:22px 0 10px}
 .ep-t{font:400 clamp(22px,4vw,30px)/1.15 "Red Hat Text",-apple-system,sans-serif;margin:0 0 6px}
@@ -240,7 +248,7 @@ td.tier{white-space:nowrap}
   </div>
   <div class="counts" id="counts"></div>
 </header>
-<details class="band ctlwrap" id="ctlwrap" open><summary>Search and filters</summary>
+<details class="band ctlwrap" id="ctlwrap"><summary>Search and filters</summary>
 <div class="controls">
   <input id="q" type="search" placeholder="Find a name" aria-label="Find a name" autocomplete="off">
   <div class="chips" id="tiers"></div>
@@ -255,7 +263,7 @@ td.tier{white-space:nowrap}
   <details id="gwrap" open><summary>Highlight a group</summary><div class="chips" id="groups"></div></details>
 </div>
 </details>
-<div class="dock"><nav class="band views" id="views" role="tablist" aria-label="Ways to explore"><button role="tab" data-v="web" aria-selected="true">Web</button><button role="tab" data-v="paths" aria-selected="false">Paths</button><button role="tab" data-v="time" aria-selected="false">Timeline</button><button role="tab" data-v="matrix" aria-selected="false">Matrix</button><button role="tab" data-v="clusters" aria-selected="false">Clusters</button><button role="tab" data-v="audio" aria-selected="false">Episodes</button></nav><div class="band mini" id="mini"><button class="mp-btn" id="mp-play" aria-label="Play">▶&#xFE0E;</button><button class="mp-btn mp-back" id="mp-back" aria-label="Back 15 seconds">↺15</button><div class="mp-mid"><button class="mp-title" id="mp-title" aria-label="Open the Episodes tab"></button><div class="mp-bar" id="mp-bar" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mp-fill"></i></div></div><span class="mp-time" id="mp-time"></span></div></div>
+<div class="dock"><nav class="band views" id="views" role="tablist" aria-label="Ways to explore"><button role="tab" data-v="web" aria-selected="true">Web</button><button role="tab" data-v="paths" aria-selected="false">Paths</button><button role="tab" data-v="time" aria-selected="false">Timeline</button><button role="tab" data-v="matrix" aria-selected="false">Matrix</button><button role="tab" data-v="clusters" aria-selected="false">Clusters</button><button role="tab" data-v="groups" aria-selected="false">Groups</button><button role="tab" data-v="audio" aria-selected="false">Episodes</button></nav><div class="band mini" id="mini"><button class="mp-btn" id="mp-play" aria-label="Play">▶&#xFE0E;</button><button class="mp-btn mp-back" id="mp-back" aria-label="Back 15 seconds">↺15</button><div class="mp-mid"><button class="mp-title" id="mp-title" aria-label="Open the Episodes tab"></button><div class="mp-bar" id="mp-bar" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mp-fill"></i></div></div><span class="mp-time" id="mp-time"></span></div></div>
 <div class="stage">
   <div id="tbar"></div><div class="fig" id="fig"><svg id="web" role="img" aria-label="Network of connections"></svg></div>
   <div class="hint">Drag to pan, pinch or scroll to zoom, drag a name to move it · R random · P tour</div>
@@ -265,6 +273,7 @@ td.tier{white-space:nowrap}
 <section class="band vpanel" id="v-time" hidden><h2>Timeline</h2><p class="note" id="tnote"></p><div class="pf"><label>Group<select id="tg"><option value="">All groups</option></select></label></div><div class="tbars" id="tbars"></div><div class="tax" id="tax"></div><div id="tout"></div></section>
 <section class="band vpanel" id="v-matrix" hidden><h2>Group matrix</h2><p class="note">How many threads join each pair of groups. Stronger purple means more threads; the bar under each count shows how much of it is documented. Tap a cell to read its threads. The grade filters above apply.</p><div class="scroll"><table class="mx" id="mx"></table></div><h3 class="lbl">Most connected groups</h3><div id="mrank"></div><div id="mout"></div></section>
 <section class="band vpanel" id="v-clusters" hidden><h2>Detected clusters</h2><p class="note">Communities found from the threads alone with the Louvain method, which knows nothing about your groups. The bubbles above are recolored by cluster. Compare them with your groups to find splits, merges and bridges. Tap a cluster name to isolate it on the web.</p><div class="chips" id="cmode"><button class="chip" data-m="all" aria-pressed="true">All threads, weighted by grade</button><button class="chip" data-m="doc" aria-pressed="false">Documented threads only</button></div><div id="cout"></div></section>
+<section class="band vpanel" id="v-groups" hidden><h2>Groups</h2><p class="note">The map's twelve groups, each with a summary, its grade counts, the groups it ties to most and its most connected names. Tap a name to jump to it, or highlight a whole group on the web.</p><div class="gcards" id="gcards"></div></section>
 <section class="band vpanel" id="v-audio" hidden><h2>Episodes</h2><p class="note">Audio tours of the map: one thread per episode, narrated start to finish. Every claim is graded Documented, Plausible or Speculative, and the grades are read in a second voice. Tap a name under the player to jump to it on the web.</p>
 <div class="ep-player"><div id="ep-now"></div><audio id="ep-audio" controls preload="metadata"></audio><h3 class="lbl">On the map</h3><div class="chips" id="ep-map"></div></div>
 <h3 class="lbl" id="ep-arch">Archive</h3><ol class="ep-list" id="ep-list"></ol></section>
@@ -1940,11 +1949,11 @@ document.getElementById('q').addEventListener('input',stopTour);
 document.getElementById('groups').addEventListener('click',()=>{T.seen.clear();status()});
 document.addEventListener('keydown',ev=>{if(ev.target.closest('input,select,textarea')||ev.metaKey||ev.ctrlKey||ev.altKey)return;const k=ev.key.toLowerCase();if(k==='r'){ev.preventDefault();jump(pick())}else if(k==='p'){ev.preventDefault();setTour(!T.on)}});
 if(innerWidth<600)document.getElementById('gwrap').open=false;
-window.SC={G,N,E,byId,TN,state,node,link,svg,zoom,fig,render,focusOn,fit,stopTour,edgeOn,other,esc,PR,reduce,typeOn,TYL,setTab:v=>{tab=v}};
+window.SC={G,N,E,byId,TN,state,node,link,svg,zoom,fig,render,focusOn,fit,stopTour,edgeOn,other,esc,PR,reduce,typeOn,TYL,groupCard,setTab:v=>{tab=v}};
 render();
 }
 </script>
-<script src="views.js"></script>
+<script src="views.js?v=20261220c"></script>
 <script src="episodes.js?v=20261220c"></script>
 <script>
 {const S=window.SC;if(S){

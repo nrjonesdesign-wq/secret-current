@@ -19,10 +19,21 @@ function setView(v){
  if(v==='paths')drawPaths();
  if(v==='time')drawTime();
  if(v==='matrix')drawMatrix();
+ if(v==='groups')drawGroups();
  if(web)requestAnimationFrame(()=>fit());
 }
 function goTo(id){if(!byId[id])return;stopTour();if(view!=='clusters')setView('web');setTab('p');state.sel=id;render();stageEl.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'});requestAnimationFrame(()=>focusOn(byId[id]))}
 
+
+/* groups: one card per group, with a button to highlight it on the web */
+function drawGroups(){const el=document.getElementById('gcards');if(!el||!window.SC.groupCard)return;
+ el.innerHTML=Object.keys(G).map(k=>window.SC.groupCard(k).replace(/<\/div>$/,`<button class="chip ghl" data-hl="${k}" style="--c:var(--g-${k})"><span class="sw" style="background:var(--g-${k})"></span>Highlight on the web</button></div>`)).join('')}
+{const gc=document.getElementById('gcards');if(gc)gc.addEventListener('click',ev=>{
+ const go=ev.target.closest('[data-go]');if(go){goTo(go.dataset.go);return}
+ const hl=ev.target.closest('[data-hl]');if(!hl)return;const k=hl.dataset.hl;
+ state.hl.clear();state.hl.add(k);state.sel=null;
+ document.querySelectorAll('#groups [data-g]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===k)));
+ setView('web');render();stageEl.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'})})}
 /* paths */
 const adj={};N.forEach(n=>adj[n.id]=[]);
 E.forEach(e=>{adj[e.source.id].push([e.target.id,e]);adj[e.target.id].push([e.source.id,e])});
