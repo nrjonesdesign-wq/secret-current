@@ -2,6 +2,9 @@
    To add an episode: put the MP3 in audio/ and add an entry at the top of EPISODES.
    `nodes` are map node ids; each becomes a chip that jumps to that node on the web. */
 const EPISODES=[
+{n:8,title:"Case Closed",date:"2026-12-20",file:"audio/ep08-case-closed.mp3",
+ summary:"Roswell in layers: a secret nuclear-listening balloon, a flying disc and a weather balloon, Marcel and Moore, the destroyed base records, the Air Force's dummies, a hoax autopsy and a dead man's affidavit that turned up in a Pentagon UFO study.",
+ nodes:["roswell","nukes","mj12","doty","bigelow","aawsap","aaro"]},
 {n:7,title:"Mirage Men",date:"2026-12-20",file:"audio/ep07-mirage-men.mp3",
  summary:"A physicist reports lights over a nuclear weapons site, and the Air Force answers with a mythology. Paul Bennewitz, AFOSI agent Richard Doty, William Moore's 1989 confession, the Dulce base, MJ-12 and AARO.",
  nodes:["bennewitz","nukes","doty","howe","mj12","roswell","vallee","lazar","knapp","aaro"]},
