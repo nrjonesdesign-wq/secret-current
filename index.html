@@ -38,7 +38,7 @@ header .hero{display:flex;flex-direction:column;justify-content:center;gap:clamp
 header .hero>.titlerow,header .hero>.intro{position:relative;z-index:1}
 .titlerow{display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,4vw,56px)}.titlerow h1.wm{flex:1;min-width:0}.titlerow h1.wm svg{width:100%;max-width:440px}
 .eye{flex:none;width:clamp(96px,28vw,300px);aspect-ratio:1;animation:eye-float 9s ease-in-out infinite;will-change:transform}@keyframes eye-float{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(3px,-9px) rotate(1.2deg)}50%{transform:translate(0,-14px) rotate(0)}75%{transform:translate(-3px,-7px) rotate(-1.2deg)}}@media (prefers-reduced-motion:reduce){.eye{animation:none}}.eye svg{display:block;width:100%;height:100%;overflow:visible}
-.snap-dock{height:0}#stars{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+html{scroll-snap-type:y mandatory}header .hero{scroll-snap-align:start;scroll-snap-stop:always}#start{scroll-snap-align:start;scroll-snap-stop:always}.rest{scroll-snap-align:start;scroll-snap-stop:always}#stars{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 h1.wm{margin:0;line-height:0;color:var(--red)}h1.wm svg{display:block;height:auto;max-height:42vh}
 h1{font:400 clamp(26px,5.4vw,46px)/.95 "JetBrains Mono","Courier New",monospace;margin:0;letter-spacing:-.03em;color:var(--red)}
 .lede{margin:8px 0 0;max-width:62ch;color:var(--ink);font:italic 400 15px/1.55 "Red Hat Mono","Courier New",monospace}
@@ -326,7 +326,7 @@ td.tier{white-space:nowrap}
   </div>
 </div></header>
 <section class="band start" id="start" aria-labelledby="start-t"><p class="lbl">Start here</p><h2 class="start-t" id="start-t">Listen to the tours</h2><p class="start-s" id="start-s">Narrated episodes that walk one thread of the map at a time, grading every claim as they go.</p><div class="start-btns"><button class="start-play" data-start="first"><b>▶&#xFE0E; Start with Episode 1</b><span id="start-first"></span></button><button class="start-play alt" data-start="latest"><b id="start-latest-n">Latest episode</b><span id="start-latest"></span></button><button class="start-all" data-start="all">All episodes →</button></div></section>
-<div class="snap-dock" aria-hidden="true"></div><div class="dock"><div class="band menubar"><button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="views" aria-label="Choose a view"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="menu-cur">Web</span></button><details class="ctlwrap" id="ctlwrap"><summary aria-label="Search and filters"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search and filters</span></summary>
+<div class="rest"><div class="dock"><div class="band menubar"><button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="views" aria-label="Choose a view"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="menu-cur">Web</span></button><details class="ctlwrap" id="ctlwrap"><summary aria-label="Search and filters"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search and filters</span></summary>
 <div class="controls">
   <input id="q" type="search" placeholder="Find a name" aria-label="Find a name" autocomplete="off">
   <div class="chips" id="tiers"></div>
@@ -398,6 +398,7 @@ td.tier{white-space:nowrap}
   <div class="ixctl"><input id="ixq" type="search" placeholder="Filter names" aria-label="Filter the index" autocomplete="off"><select id="ixg" aria-label="Group"><option value="">All groups</option></select><select id="ixt" aria-label="Type"><option value="">All types</option></select><span class="gstat" id="ixc"></span></div>
   <div class="scroll"><table class="ix"><thead><tr><th data-k="name"><button>Name</button></th><th class="ixt" data-k="type"><button>Type</button></th><th class="ixg" data-k="group"><button>Group</button></th><th class="n" data-k="a"><button>Threads</button></th><th class="n" data-k="d"><button title="Documented">Doc</button></th><th class="n" data-k="p"><button title="Plausible">Pla</button></th><th class="n" data-k="s"><button title="Speculative">Spe</button></th></tr></thead><tbody id="ixb"></tbody></table></div>
 </details></section>
+</div>
 <script src="profiles.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script>
@@ -2058,7 +2059,6 @@ render();
 }
 </script>
 <script src="views.js?v=20261220i"></script>
-<script src="snap.js?v=2"></script>
 <script src="stars.js?v=7"></script>
 <script src="episodes.js?v=20261220j"></script>
 <script>
