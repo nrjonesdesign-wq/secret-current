@@ -77,6 +77,18 @@ if(mp.play){
  ['timeupdate','play','pause','loadedmetadata','ended'].forEach(ev=>audio.addEventListener(ev,mpDraw));
  if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('seekbackward',()=>{audio.currentTime=Math.max(0,audio.currentTime-15)});navigator.mediaSession.setActionHandler('seekforward',()=>{audio.currentTime+=15})}catch(e){}}
 }
+
+/* "Start here" block at the top of the page */
+{const first=EPISODES[EPISODES.length-1],latest=EPISODES[0];
+ const set=(id,t)=>{const el=document.getElementById(id);if(el)el.textContent=t};
+ set('start-first',first.title);set('start-latest-n',`Latest · Episode ${latest.n}`);set('start-latest',latest.title);
+ set('start-s',`Narrated episodes that walk one thread of the map at a time, grading every claim as they go. ${EPISODES.length} episodes so far, fifteen to twenty minutes each. Start at the beginning or jump in anywhere.`);
+ const st=document.getElementById('start');
+ if(st)st.addEventListener('click',ev=>{const b=ev.target.closest('[data-start]');if(!b)return;const k=b.dataset.start;
+  const tab=document.querySelector('#views [data-v="audio"]');
+  if(k==='all'){if(tab)tab.click();document.getElementById('views').scrollIntoView({block:'start'});return}
+  load(k==='first'?first:latest,true);requestAnimationFrame(()=>document.querySelector('.dock').scrollIntoView({behavior:'smooth',block:'start'}))});
+}
 load(EPISODES[0],false);
 mpDraw();
 if(location.hash==='#episodes'){const t=document.querySelector('#views [data-v="audio"]');if(t){t.click();requestAnimationFrame(()=>document.getElementById('views').scrollIntoView({block:'start'}))}}

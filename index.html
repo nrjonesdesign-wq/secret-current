@@ -143,6 +143,19 @@ td.tier{white-space:nowrap}
 .gcards .ghl{margin-top:4px}
 .gcards .grp+.grp{margin-top:0;padding-top:16px;border-top:1.5px solid var(--ink)}
 @media (max-width:480px){.views button{font-size:10.5px;letter-spacing:.02em}.band.views{gap:6px}}
+.start{border-bottom:2px solid var(--ink)}
+.start .lbl{margin:0 0 6px}
+.start-t{font:400 clamp(24px,4.6vw,36px)/1.1 "JetBrains Mono","Courier New",monospace;margin:0 0 10px;letter-spacing:-.02em}
+.start-s{margin:0 0 18px;max-width:60ch}
+.start-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.start-play{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:60px;padding:10px 22px;border:1.5px solid var(--meta);border-radius:999px;background:var(--meta);color:var(--bg);cursor:pointer;text-align:left}
+.start-play b{font:500 12px "Martian Mono","Courier New",monospace;letter-spacing:.05em;text-transform:uppercase}
+.start-play span{font:400 14px "Red Hat Text",-apple-system,sans-serif}
+.start-play.alt{background:none;color:var(--ink);border-color:var(--ink)}
+.start-play.alt b{color:var(--meta)}
+.start-all{background:none;border:0;color:var(--meta);font:400 12px "Martian Mono","Courier New",monospace;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:4px}
+.start-play:focus-visible,.start-all:focus-visible{outline:2px solid var(--hl);outline-offset:3px}
+@media (max-width:480px){.start-play{flex:1 1 100%}}
 .ep-player{border:1.5px solid var(--ink);padding:18px clamp(14px,3vw,24px) 20px;max-width:760px;background:var(--panel)}
 .ep-player .lbl{margin:0 0 6px}.ep-player h3.lbl{margin:22px 0 10px}
 .ep-t{font:400 clamp(22px,4vw,30px)/1.15 "Red Hat Text",-apple-system,sans-serif;margin:0 0 6px}
@@ -248,6 +261,7 @@ td.tier{white-space:nowrap}
   </div>
   <div class="counts" id="counts"></div>
 </header>
+<section class="band start" id="start" aria-labelledby="start-t"><p class="lbl">Start here</p><h2 class="start-t" id="start-t">Listen to the tours</h2><p class="start-s" id="start-s">Narrated episodes that walk one thread of the map at a time, grading every claim as they go.</p><div class="start-btns"><button class="start-play" data-start="first"><b>▶&#xFE0E; Start with Episode 1</b><span id="start-first"></span></button><button class="start-play alt" data-start="latest"><b id="start-latest-n">Latest episode</b><span id="start-latest"></span></button><button class="start-all" data-start="all">All episodes →</button></div></section>
 <details class="band ctlwrap" id="ctlwrap"><summary>Search and filters</summary>
 <div class="controls">
   <input id="q" type="search" placeholder="Find a name" aria-label="Find a name" autocomplete="off">
@@ -263,7 +277,7 @@ td.tier{white-space:nowrap}
   <details id="gwrap" open><summary>Highlight a group</summary><div class="chips" id="groups"></div></details>
 </div>
 </details>
-<div class="dock"><nav class="band views" id="views" role="tablist" aria-label="Ways to explore"><button role="tab" data-v="web" aria-selected="true">Web</button><button role="tab" data-v="paths" aria-selected="false">Paths</button><button role="tab" data-v="time" aria-selected="false">Timeline</button><button role="tab" data-v="matrix" aria-selected="false">Matrix</button><button role="tab" data-v="clusters" aria-selected="false">Clusters</button><button role="tab" data-v="groups" aria-selected="false">Groups</button><button role="tab" data-v="audio" aria-selected="false">Episodes</button></nav><div class="band mini" id="mini"><button class="mp-btn" id="mp-play" aria-label="Play">▶&#xFE0E;</button><button class="mp-btn mp-back" id="mp-back" aria-label="Back 15 seconds">↺15</button><div class="mp-mid"><button class="mp-title" id="mp-title" aria-label="Open the Episodes tab"></button><div class="mp-bar" id="mp-bar" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mp-fill"></i></div></div><span class="mp-time" id="mp-time"></span></div></div>
+<div class="dock"><nav class="band views" id="views" role="tablist" aria-label="Ways to explore"><button role="tab" data-v="web" aria-selected="true">Web</button><button role="tab" data-v="audio" aria-selected="false">Episodes</button><button role="tab" data-v="paths" aria-selected="false">Paths</button><button role="tab" data-v="time" aria-selected="false">Timeline</button><button role="tab" data-v="matrix" aria-selected="false">Matrix</button><button role="tab" data-v="clusters" aria-selected="false">Clusters</button><button role="tab" data-v="groups" aria-selected="false">Groups</button></nav><div class="band mini" id="mini"><button class="mp-btn" id="mp-play" aria-label="Play">▶&#xFE0E;</button><button class="mp-btn mp-back" id="mp-back" aria-label="Back 15 seconds">↺15</button><div class="mp-mid"><button class="mp-title" id="mp-title" aria-label="Open the Episodes tab"></button><div class="mp-bar" id="mp-bar" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mp-fill"></i></div></div><span class="mp-time" id="mp-time"></span></div></div>
 <div class="stage">
   <div id="tbar"></div><div class="fig" id="fig"><svg id="web" role="img" aria-label="Network of connections"></svg></div>
   <div class="hint">Drag to pan, pinch or scroll to zoom, drag a name to move it · R random · P tour</div>
@@ -1954,7 +1968,7 @@ render();
 }
 </script>
 <script src="views.js?v=20261220c"></script>
-<script src="episodes.js?v=20261220c"></script>
+<script src="episodes.js?v=20261220d"></script>
 <script>
 {const S=window.SC;if(S){
 const {N,E,G,TYL,esc,byId}=S;
