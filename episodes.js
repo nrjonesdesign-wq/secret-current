@@ -2,6 +2,9 @@
    To add an episode: put the MP3 in audio/ and add an entry at the top of EPISODES.
    `nodes` are map node ids; each becomes a chip that jumps to that node on the web. */
 const EPISODES=[
+{n:10,title:"The Estimate",date:"2026-12-20",file:"audio/ep10-the-estimate.mp3",
+ summary:"The Air Force's own engineers call the saucers real, its first project reportedly concludes they're interplanetary, and the report is said to be burned. Edward Ruppelt names the UFO, runs Blue Book through its golden age, writes the best inside account we have, then takes most of it back the year he dies.",
+ nodes:["bluebook","hynek","roswell","robertson","nukes","condon","cia"]},
 {n:9,title:"The Problem of the Public",date:"2026-12-20",file:"audio/ep09-the-problem-of-the-public.mp3",
  summary:"The CIA's Robertson Panel of 1953 decides the danger isn't in the sky but in the public mind: a science of mass panic built on a panic the newspapers mostly invented, a plan to debunk through Disney and the media, and secret spy planes the Air Force explained away as ice crystals.",
  nodes:["robertson","cia","bluebook","hynek","u2","skunkworks","nicap","condon"]},
