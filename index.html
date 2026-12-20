@@ -37,7 +37,7 @@ header .screen{min-height:100vh;min-height:100lvh;box-sizing:border-box;position
 header .hero{display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,7vh,88px);margin:0 calc(-1*var(--padx,0px));padding:clamp(48px,8vh,96px) var(--padx,0px);padding-bottom:calc(clamp(48px,8vh,96px) + 100lvh - 100svh);overflow:hidden}
 header .hero>.titlerow,header .hero>.intro{position:relative;z-index:1}
 .titlerow{display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,4vw,56px)}.titlerow h1.wm{flex:1;min-width:0}.titlerow h1.wm svg{width:100%;max-width:440px}
-.eye{flex:none;width:clamp(96px,28vw,300px);aspect-ratio:1}.eye svg{display:block;width:100%;height:100%;overflow:visible}
+.eye{flex:none;width:clamp(96px,28vw,300px);aspect-ratio:1;animation:eye-float 9s ease-in-out infinite;will-change:transform}@keyframes eye-float{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(3px,-9px) rotate(1.2deg)}50%{transform:translate(0,-14px) rotate(0)}75%{transform:translate(-3px,-7px) rotate(-1.2deg)}}@media (prefers-reduced-motion:reduce){.eye{animation:none}}.eye svg{display:block;width:100%;height:100%;overflow:visible}
 .snap-dock{height:0}#stars{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 h1.wm{margin:0;line-height:0;color:var(--red)}h1.wm svg{display:block;height:auto;max-height:42vh}
 h1{font:400 clamp(26px,5.4vw,46px)/.95 "JetBrains Mono","Courier New",monospace;margin:0;letter-spacing:-.03em;color:var(--red)}
