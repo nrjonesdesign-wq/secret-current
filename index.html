@@ -72,7 +72,7 @@ h1{font:400 clamp(26px,5.4vw,46px)/.95 "JetBrains Mono","Courier New",monospace;
 #web{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}g.node.lifted rect{stroke:var(--ink);stroke-width:2.5px}g.node.lifted{filter:drop-shadow(0 0 8px var(--meta))}
 .zctl{position:absolute;right:max(4vw,16px);bottom:12px;display:flex;gap:6px;z-index:3}.zctl button{width:36px;height:36px;border-radius:50%;border:1px solid var(--meta);background:var(--bg);color:var(--meta);font:400 18px/1 "JetBrains Mono",monospace;cursor:pointer;display:grid;place-items:center;padding:0}.zctl button:hover{background:var(--meta);color:var(--bg)}
 .hint{position:absolute;left:max(4vw,16px);bottom:12px;font:400 10px "Martian Mono","Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--meta);pointer-events:none}
-#card{position:absolute;top:32px;right:max(2vw,16px);width:min(430px,46%);max-height:calc(100% - 96px);overflow:auto;background:var(--panel);border:2px solid var(--hl);border-radius:18px;padding:18px 20px}
+#card{position:absolute;top:32px;right:max(2vw,16px);width:min(430px,46%);max-height:calc(100% - 96px);overflow:auto;background:var(--panel);border:2px solid var(--hl);border-radius:4px;padding:18px 20px}
 #card h2{font:400 23px/1.05 "JetBrains Mono","Courier New",monospace;letter-spacing:-.01em;margin:0}
 #card .about{margin:6px 0 12px;color:var(--mute);font:italic 400 14.5px/1.35 "Red Hat Mono","Courier New",monospace}
 #card ul{list-style:none;margin:0;padding:0}
@@ -93,7 +93,7 @@ h1{font:400 clamp(26px,5.4vw,46px)/.95 "JetBrains Mono","Courier New",monospace;
 .prof p{margin:0 0 10px;font-size:15px;line-height:1.55}
 .prof h3{font:400 10.5px/1.2 "Martian Mono","Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--meta);margin:18px 0 8px}
 .why{border-left:3px solid var(--hl);padding:2px 0 2px 12px;margin:4px 0 6px;font:italic 400 14.5px/1.45 "Red Hat Mono","Courier New",monospace}
-.me{border:1.5px dashed var(--red);border-radius:12px;padding:10px 12px;margin:12px 0 4px;font-size:14.5px;line-height:1.5}
+.me{border:1.5px dashed var(--red);border-radius:4px;padding:10px 12px;margin:12px 0 4px;font-size:14.5px;line-height:1.5}
 .me b{display:block;font:400 10.5px/1.4 "Martian Mono","Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
 .tl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:14px;line-height:1.4}
 .tl dt{font:400 11px/1.6 "Martian Mono","Courier New",monospace;white-space:nowrap;color:var(--meta)}
@@ -234,7 +234,7 @@ td.tier{white-space:nowrap}
 .pf{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:16px 0 18px;max-width:760px}
 .pf label{display:flex;flex-direction:column;gap:5px;font:400 10px "Martian Mono","Courier New",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--meta);flex:1 1 12em}
 .pf select{font:16px "Red Hat Text",-apple-system,sans-serif;min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);width:100%}
-.chain{border:2px solid var(--ink);border-radius:16px;padding:14px 16px;margin:0 0 14px;max-width:760px}
+.chain{border:2px solid var(--ink);border-radius:4px;padding:14px 16px;margin:0 0 14px;max-width:760px}
 .chain.none{border-style:dotted;border-color:var(--mute)}
 .chain h3{font:400 17px/1.2 "JetBrains Mono","Courier New",monospace;margin:0 0 4px}
 .chain ol{list-style:none;margin:12px 0 14px;padding:0}
@@ -271,7 +271,7 @@ td.tier{white-space:nowrap}
 #cmode{margin:14px 0 8px}
 #cmode .chip[aria-pressed=true]{background:var(--meta);border-color:var(--meta);color:#fff}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22em),1fr));gap:0 18px}
-.ccard{border:2px solid var(--ink);border-radius:16px;padding:12px 16px;margin:0 0 14px}
+.ccard{border:2px solid var(--ink);border-radius:4px;padding:12px 16px;margin:0 0 14px}
 .chd{display:flex;gap:10px;align-items:center;background:none;border:0;padding:0;color:var(--ink);font:400 17px/1.2 "JetBrains Mono","Courier New",monospace;cursor:pointer;text-align:left;min-height:40px}
 .chd .sw,.nm .sw{width:14px;height:14px}
 .gmix{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 0;font-size:13.5px}
@@ -289,7 +289,7 @@ td.tier{white-space:nowrap}
 .node rect.t-idea{stroke:var(--ink);stroke-dasharray:1.5 3;stroke-linecap:round}
 .node.sel rect{stroke-dasharray:none}
 #card{--meta:var(--hl)}
-@media(max-width:760px){header{grid-template-columns:1fr}#card{position:static;width:auto;max-height:none;margin:12px max(4vw,16px) 0;border-radius:14px}.stage{padding-bottom:40px}section.band{padding-top:36px;padding-bottom:36px}.fig{height:min(70svh,560px)}.hint{display:none}}
+@media(max-width:760px){header{grid-template-columns:1fr}#card{position:static;width:auto;max-height:none;margin:12px max(4vw,16px) 0;border-radius:4px}.stage{padding-bottom:40px}section.band{padding-top:36px;padding-bottom:36px}.fig{height:min(70svh,560px)}.hint{display:none}}
 @media(max-width:600px){.controls .chip{min-height:38px;padding:4px 11px;font-size:10px}.counts b{font-size:24px}.lede{font-size:14px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0;width:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -2058,9 +2058,9 @@ render();
 }
 </script>
 <script src="views.js?v=20261220i"></script>
-<script src="snap.js?v=1"></script>
+<script src="snap.js?v=2"></script>
 <script src="stars.js?v=7"></script>
-<script src="episodes.js?v=20261220i"></script>
+<script src="episodes.js?v=20261220j"></script>
 <script>
 {const S=window.SC;if(S){
 const {N,E,G,TYL,esc,byId}=S;
