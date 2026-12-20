@@ -27,8 +27,8 @@ const EPISODES=[
  summary:"From John W. Campbell's cardboard psionic machine to SRI, the CIA and twenty years of Army remote viewing, with Scientology running through the founders and 'psionic assets' back in the news.",
  nodes:["hubbard","psionics","swann","targ","puthoff","stargate","cia","price","scientology","geller","puharich","mitchell","mcmoneagle","monroe","china","ttsa"]},
 {n:1,title:"The Rocket and the Beast",date:"2026-12-18",file:"audio/ep01-the-rocket-and-the-beast.mp3",
- summary:"The pilot. Jack Parsons: rocket pioneer, Crowley's man in Pasadena, Hubbard's housemate and the Babalon Working.",
- nodes:["crowley","parsons","jpl","hubbard","scientology","anger"]}
+ summary:"Jack Parsons: the Caltech Suicide Squad and JPL, Crowley's Agape Lodge, the Babalon Working with L. Ron Hubbard, the yacht swindle, Scientology's cover story, Marjorie Cameron and the film underground, an explosion in Pasadena and the 'door' some say opened in 1946.",
+ nodes:["parsons","jpl","crowley","hubbard","cameron","anger","scientology","psionics","roswell","trinity"]}
 ];
 
 (function(){
