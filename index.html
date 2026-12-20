@@ -123,6 +123,18 @@ td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
 td.pair{font:400 15px/1.25 "JetBrains Mono","Courier New",monospace;letter-spacing:-.01em;width:22%}
 td.tier{white-space:nowrap}
 .note{font-size:14px;color:var(--mute);max-width:75ch}
+.dock{position:sticky;top:0;z-index:30;background:var(--bg)}
+.band.mini{display:grid;grid-template-columns:40px 44px minmax(0,1fr) auto;align-items:center;gap:8px;padding-top:8px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.mp-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:none;color:var(--ink);font-size:13px;cursor:pointer;display:grid;place-items:center;padding:0}
+.mp-btn.mp-back{width:44px;border-radius:20px;font:400 10px "Martian Mono","Courier New",monospace;border-color:var(--rule);color:var(--mute)}
+.mp-btn.on{border-color:var(--meta);color:var(--meta)}
+.mp-mid{min-width:0}
+.mp-title{all:unset;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 10.5px "Martian Mono","Courier New",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--meta);cursor:pointer;padding:2px 0 7px}
+.mp-bar{height:16px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.mp-bar::before{content:"";position:absolute}
+.mp-bar{position:relative}.mp-bar::after{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--rule)}
+.mp-bar i{position:absolute;left:0;top:7px;height:2px;width:0;background:var(--meta);z-index:1}
+.mp-time{font:400 11px "JetBrains Mono","Courier New",monospace;color:var(--mute);min-width:5ch;text-align:right}
 .ep-player{border:1.5px solid var(--ink);padding:18px clamp(14px,3vw,24px) 20px;max-width:760px;background:var(--panel)}
 .ep-player .lbl{margin:0 0 6px}.ep-player h3.lbl{margin:22px 0 10px}
 .ep-t{font:400 clamp(22px,4vw,30px)/1.15 "Red Hat Text",-apple-system,sans-serif;margin:0 0 6px}
@@ -148,8 +160,9 @@ td.tier{white-space:nowrap}
 #tbar.on{opacity:1}
 #tstat{font:400 10px "Martian Mono","Courier New",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--meta);white-space:nowrap}
 [hidden]{display:none!important}
-.band.views{display:flex;gap:2px;padding-top:0;padding-bottom:0;border-bottom:1.5px solid var(--ink);overflow-x:auto;scrollbar-width:none}
-.views button{font:400 11px/1 "Martian Mono","Courier New",monospace;letter-spacing:.05em;text-transform:uppercase;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:14px 10px 11px;margin-bottom:-1.5px;cursor:pointer;min-height:44px;white-space:nowrap}
+.band.views{display:flex;justify-content:space-between;gap:8px;padding-top:0;padding-bottom:0;border-bottom:1.5px solid var(--ink);overflow-x:auto;scrollbar-width:none}
+@media (min-width:900px){.band.views{justify-content:flex-start;gap:36px}}
+.views button{font:400 11px/1 "Martian Mono","Courier New",monospace;letter-spacing:.05em;text-transform:uppercase;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:14px 0 11px;margin-bottom:-1.5px;cursor:pointer;min-height:44px;white-space:nowrap}
 .views button[aria-selected=true]{color:var(--meta);border-bottom-color:var(--red)}
 .vpanel{border-bottom:2px solid var(--ink)}
 .lbl{font:400 10.5px/1.3 "Martian Mono","Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--meta);margin:28px 0 10px}
@@ -242,7 +255,7 @@ td.tier{white-space:nowrap}
   <details id="gwrap" open><summary>Highlight a group</summary><div class="chips" id="groups"></div></details>
 </div>
 </details>
-<nav class="band views" id="views" role="tablist" aria-label="Ways to explore"><button role="tab" data-v="web" aria-selected="true">Web</button><button role="tab" data-v="paths" aria-selected="false">Paths</button><button role="tab" data-v="time" aria-selected="false">Timeline</button><button role="tab" data-v="matrix" aria-selected="false">Matrix</button><button role="tab" data-v="clusters" aria-selected="false">Clusters</button><button role="tab" data-v="audio" aria-selected="false">Episodes</button></nav>
+<div class="dock"><nav class="band views" id="views" role="tablist" aria-label="Ways to explore"><button role="tab" data-v="web" aria-selected="true">Web</button><button role="tab" data-v="paths" aria-selected="false">Paths</button><button role="tab" data-v="time" aria-selected="false">Timeline</button><button role="tab" data-v="matrix" aria-selected="false">Matrix</button><button role="tab" data-v="clusters" aria-selected="false">Clusters</button><button role="tab" data-v="audio" aria-selected="false">Episodes</button></nav><div class="band mini" id="mini"><button class="mp-btn" id="mp-play" aria-label="Play">▶&#xFE0E;</button><button class="mp-btn mp-back" id="mp-back" aria-label="Back 15 seconds">↺15</button><div class="mp-mid"><button class="mp-title" id="mp-title" aria-label="Open the Episodes tab"></button><div class="mp-bar" id="mp-bar" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mp-fill"></i></div></div><span class="mp-time" id="mp-time"></span></div></div>
 <div class="stage">
   <div id="tbar"></div><div class="fig" id="fig"><svg id="web" role="img" aria-label="Network of connections"></svg></div>
   <div class="hint">Drag to pan, pinch or scroll to zoom, drag a name to move it · R random · P tour</div>
@@ -1932,7 +1945,7 @@ render();
 }
 </script>
 <script src="views.js"></script>
-<script src="episodes.js"></script>
+<script src="episodes.js?v=20261220c"></script>
 <script>
 {const S=window.SC;if(S){
 const {N,E,G,TYL,esc,byId}=S;
