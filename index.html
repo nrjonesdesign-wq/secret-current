@@ -33,11 +33,10 @@ header{display:block;border-bottom:0}
 header .intro{display:flex;flex-direction:column;gap:24px}
 @media(min-width:900px){header .intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:end;gap:8px 32px}}
 header.band{position:relative;isolation:isolate;padding-top:0;padding-bottom:0;--padx:max(4vw,16px)}
-html{scroll-snap-type:y proximity}
-header .screen{min-height:100vh;min-height:100svh;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;position:relative}
-header .hero{display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,7vh,88px);margin:0 calc(-1*var(--padx,0px));padding:clamp(48px,8vh,96px) var(--padx,0px);overflow:hidden}
+header .screen{min-height:100vh;min-height:100lvh;box-sizing:border-box;position:relative}
+header .hero{display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,7vh,88px);margin:0 calc(-1*var(--padx,0px));padding:clamp(48px,8vh,96px) var(--padx,0px);padding-bottom:calc(clamp(48px,8vh,96px) + 100lvh - 100svh);overflow:hidden}
 header .hero>h1,header .hero>.intro{position:relative;z-index:1}
-.start{scroll-snap-align:start}.snap-dock{height:0;scroll-snap-align:start}.snap-end{height:0;scroll-snap-align:end}#stars{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.snap-dock{height:0}#stars{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 h1.wm{margin:0;line-height:0;color:var(--red)}h1.wm svg{display:block;width:min(72%,440px,42vh);height:auto}
 h1{font:400 clamp(26px,5.4vw,46px)/.95 "JetBrains Mono","Courier New",monospace;margin:0;letter-spacing:-.03em;color:var(--red)}
 .lede{margin:8px 0 0;max-width:62ch;color:var(--ink);font:italic 400 15px/1.55 "Red Hat Mono","Courier New",monospace}
@@ -372,7 +371,6 @@ td.tier{white-space:nowrap}
   <div class="ixctl"><input id="ixq" type="search" placeholder="Filter names" aria-label="Filter the index" autocomplete="off"><select id="ixg" aria-label="Group"><option value="">All groups</option></select><select id="ixt" aria-label="Type"><option value="">All types</option></select><span class="gstat" id="ixc"></span></div>
   <div class="scroll"><table class="ix"><thead><tr><th data-k="name"><button>Name</button></th><th class="ixt" data-k="type"><button>Type</button></th><th class="ixg" data-k="group"><button>Group</button></th><th class="n" data-k="a"><button>Threads</button></th><th class="n" data-k="d"><button title="Documented">Doc</button></th><th class="n" data-k="p"><button title="Plausible">Pla</button></th><th class="n" data-k="s"><button title="Speculative">Spe</button></th></tr></thead><tbody id="ixb"></tbody></table></div>
 </details></section>
-<div class="snap-end" aria-hidden="true"></div>
 <script src="profiles.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script>
@@ -2018,6 +2016,7 @@ render();
 }
 </script>
 <script src="views.js?v=20261220g"></script>
+<script src="snap.js?v=1"></script>
 <script src="stars.js?v=6"></script>
 <script src="episodes.js?v=20261220i"></script>
 <script>
