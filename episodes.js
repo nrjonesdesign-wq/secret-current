@@ -85,19 +85,40 @@ if(mp.play){
  if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('seekbackward',()=>{audio.currentTime=Math.max(0,audio.currentTime-15)});navigator.mediaSession.setActionHandler('seekforward',()=>{audio.currentTime+=15})}catch(e){}}
 }
 
-/* "Start here" block at the top of the page */
-{const first=EPISODES[EPISODES.length-1],latest=EPISODES[0];
+/* "Start here" block at the top of the page: points at the next episode to hear */
+const first=EPISODES[EPISODES.length-1],latest=EPISODES[0];
+function nextUp(){
+ const asc=EPISODES.slice().reverse();
+ const live=cur&&!store.get('sc-ep-done-'+cur.n)&&(audio.currentTime>5||(+store.get('sc-ep-'+cur.n)||0)>5)?cur:null;
+ const ep=live||asc.find(e=>!store.get('sc-ep-done-'+e.n));
+ if(!ep)return {ep:first,lbl:'Start over with Episode 1'};
+ const t=ep===cur?audio.currentTime:(+store.get('sc-ep-'+ep.n)||0);
+ if(t>5)return {ep,lbl:`Resume Episode ${ep.n}`};
+ if(ep===first)return {ep,lbl:'Start with Episode 1'};
+ return {ep,lbl:`Up next · Episode ${ep.n}`};
+}
+function drawStart(){
  const set=(id,t)=>{const el=document.getElementById(id);if(el)el.textContent=t};
- set('start-first',first.title);set('start-latest-n',`Latest · Episode ${latest.n}`);set('start-latest',latest.title);
+ const nu=nextUp(),b=document.querySelector('#start [data-start="first"] b');
+ if(b)b.textContent='\u25B6\uFE0E '+nu.lbl;set('start-first',nu.ep.title);
+ const lb=document.querySelector('#start [data-start="latest"]');if(lb)lb.hidden=nu.ep===latest;
+}
+{const set=(id,t)=>{const el=document.getElementById(id);if(el)el.textContent=t};
+ set('start-latest-n',`Latest · Episode ${latest.n}`);set('start-latest',latest.title);
  set('start-s',`Narrated episodes that walk one thread of the map at a time, grading every claim as they go. ${EPISODES.length} episodes so far, fifteen to twenty minutes each. Start at the beginning or jump in anywhere.`);
  const st=document.getElementById('start');
  if(st)st.addEventListener('click',ev=>{const b=ev.target.closest('[data-start]');if(!b)return;const k=b.dataset.start;
   const tab=document.querySelector('#views [data-v="audio"]');
   if(k==='all'){if(tab)tab.click();document.querySelector('.dock').scrollIntoView({block:'start'});return}
-  load(k==='first'?first:latest,true);requestAnimationFrame(()=>document.querySelector('.dock').scrollIntoView({behavior:'smooth',block:'start'}))});
+  const nu=nextUp();
+  if(k==='first'&&nu.lbl.startsWith('Start over'))for(const e of EPISODES){store.set('sc-ep-done-'+e.n,'');store.set('sc-ep-'+e.n,0)}
+  const ep=k==='first'?nu.ep:latest;
+  if(ep===cur){if(audio.paused)audio.play().catch(()=>{})}else load(ep,true);
+  requestAnimationFrame(()=>document.querySelector('.dock').scrollIntoView({behavior:'smooth',block:'start'}))});
+ ['play','pause','ended'].forEach(e=>audio.addEventListener(e,()=>setTimeout(drawStart,0)));
 }
 load(EPISODES[0],false);
-mpDraw();
+mpDraw();drawStart();
 if(location.hash==='#episodes'){const t=document.querySelector('#views [data-v="audio"]');if(t){t.click();requestAnimationFrame(()=>document.querySelector('.dock').scrollIntoView({block:'start'}))}}
 document.querySelector('#views [data-v="audio"]').addEventListener('click',()=>{if(location.hash!=='#episodes')history.replaceState(null,'','#episodes')});
 document.querySelectorAll('#views [data-v]:not([data-v="audio"])').forEach(b=>b.addEventListener('click',()=>{if(location.hash==='#episodes')history.replaceState(null,'',location.pathname+location.search)}));
