@@ -206,6 +206,7 @@ td.tier{white-space:nowrap}
 .ep-m{font:400 11px "Martian Mono","Courier New",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
 .ep-s{margin:0 0 16px;max-width:62ch}
 #ep-audio{width:100%;display:block;color-scheme:dark}
+.ep-follow{margin:4px 0 14px;gap:8px}.ep-follow .dot{width:8px;height:8px;border-radius:50%;background:var(--mute)}.ep-follow[aria-pressed=true] .dot{background:var(--meta);box-shadow:0 0 8px var(--meta)}.ep-follow[aria-pressed=false]{opacity:.7}
 #ep-map .chip{min-height:36px;padding:4px 12px;font-size:10px;text-transform:none;letter-spacing:.02em}
 .ep-list{list-style:none;margin:0;padding:0;max-width:760px;border-top:1.5px solid var(--ink)}
 .ep-list li{border-bottom:1px solid var(--rule)}
@@ -351,7 +352,7 @@ td.tier{white-space:nowrap}
 <section class="band vpanel" id="v-clusters" hidden><h2>Detected clusters</h2><p class="note">Communities found from the threads alone with the Louvain method, which knows nothing about your groups. The bubbles above are recolored by cluster. Compare them with your groups to find splits, merges and bridges. Tap a cluster name to isolate it on the web.</p><div class="chips" id="cmode"><button class="chip" data-m="all" aria-pressed="true">All threads, weighted by grade</button><button class="chip" data-m="doc" aria-pressed="false">Documented threads only</button></div><div id="cout"></div></section>
 <section class="band vpanel" id="v-groups" hidden><h2>Groups</h2><p class="note">The map's twelve groups, each with a summary, its grade counts, the groups it ties to most and its most connected names. Tap a name to jump to it, or highlight a whole group on the web.</p><div class="gcards" id="gcards"></div></section>
 <section class="band vpanel" id="v-audio" hidden><h2>Episodes</h2><p class="note">Audio tours of the map: one thread per episode, narrated start to finish. Every claim is graded Documented, Plausible or Speculative, and the grades are read in a second voice. Tap a name under the player to jump to it on the web. The music bed uses binaural beats, so listen on headphones, and not while driving.</p>
-<div class="ep-player"><div id="ep-now"></div><audio id="ep-audio" controls preload="metadata"></audio><h3 class="lbl">On the map</h3><div class="chips" id="ep-map"></div></div>
+<div class="ep-player"><div id="ep-now"></div><audio id="ep-audio" controls preload="metadata"></audio><button class="chip ep-follow" id="ep-follow" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Map follows the episode</button><h3 class="lbl">On the map</h3><div class="chips" id="ep-map"></div></div>
 <h3 class="lbl" id="ep-arch">Archive</h3><ol class="ep-list" id="ep-list"></ol></section>
 <section class="band"><details class="fold">
   <summary><h2>How the Threads Are Graded</h2></summary>
@@ -2060,7 +2061,7 @@ render();
 </script>
 <script src="views.js?v=20261220i"></script>
 <script src="stars.js?v=7"></script>
-<script src="episodes.js?v=20261220k"></script>
+<script src="episodes.js?v=20261220l"></script>
 <script>
 {const S=window.SC;if(S){
 const {N,E,G,TYL,esc,byId}=S;
