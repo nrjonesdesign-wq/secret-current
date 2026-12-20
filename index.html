@@ -167,6 +167,27 @@ td.tier{white-space:nowrap}
 .start-all{background:none;border:0;color:var(--meta);font:400 12px "Martian Mono","Courier New",monospace;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:4px}
 .start-play:focus-visible,.start-all:focus-visible{outline:2px solid var(--hl);outline-offset:3px}
 @media (max-width:480px){.start-play{flex:1 1 100%}}
+.menubar{justify-content:space-between;gap:12px;position:relative}
+#ctlwrap>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;font:400 12px "Martian Mono","Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--meta)}
+#ctlwrap>summary::-webkit-details-marker{display:none}
+#ctlwrap[open]>summary{color:var(--ink)}
+#ctlwrap>.controls{position:absolute;left:0;right:0;top:100%;z-index:41;background:var(--bg);border-bottom:2px solid var(--ink);box-shadow:0 18px 30px rgba(0,0,0,.6);padding:16px max(4vw,16px) 18px;max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);overflow:auto}
+@media (max-width:420px){#ctlwrap>summary span{font-size:11px;letter-spacing:.03em}}
+.start{background:var(--meta);color:var(--bg);border-bottom:2px solid var(--ink)}
+.start .lbl,.start-t,.start-s{color:var(--bg)}
+.start .lbl{opacity:.75}
+.start-play{background:var(--bg);color:var(--meta);border-color:var(--bg)}
+.start-play.alt{background:none;color:var(--bg);border-color:var(--bg)}
+.start-play.alt b{color:var(--bg)}
+.start-all{color:var(--bg)}
+.start-play:focus-visible,.start-all:focus-visible{outline-color:var(--bg)}
+.mp-title{overflow:hidden;text-overflow:clip}
+.mp-title .mq{display:inline-flex;white-space:nowrap;min-width:max-content}.mp-title .mq span{flex:none}
+.mp-title .mq span{padding-right:0}
+.mp-title.run .mq span{padding-right:3em}
+.mp-title.run .mq{animation:mq var(--mq-d,12s) linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mp-title.run .mq{animation:none}.mp-title{text-overflow:ellipsis}}
 .ep-player{border:1.5px solid var(--ink);padding:18px clamp(14px,3vw,24px) 20px;max-width:760px;background:var(--panel)}
 .ep-player .lbl{margin:0 0 6px}.ep-player h3.lbl{margin:22px 0 10px}
 .ep-t{font:400 clamp(22px,4vw,30px)/1.15 "Red Hat Text",-apple-system,sans-serif;margin:0 0 6px}
@@ -256,9 +277,6 @@ td.tier{white-space:nowrap}
 .node rect.t-idea{stroke:var(--ink);stroke-dasharray:1.5 3;stroke-linecap:round}
 .node.sel rect{stroke-dasharray:none}
 #card{--meta:var(--hl)}
-.band.ctlwrap{padding-top:6px;padding-bottom:0}
-#ctlwrap>summary{color:var(--meta)}
-#ctlwrap:not([open]){padding-bottom:6px}
 @media(max-width:760px){header{grid-template-columns:1fr}#card{position:static;width:auto;max-height:none;margin:12px max(4vw,16px) 0;border-radius:14px}.stage{padding-bottom:40px}section.band{padding-top:36px;padding-bottom:36px}.fig{height:min(70svh,560px)}.hint{display:none}}
 @media(max-width:600px){.controls .chip{min-height:38px;padding:4px 11px;font-size:10px}.counts b{font-size:24px}.lede{font-size:14px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0;width:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -273,7 +291,7 @@ td.tier{white-space:nowrap}
   <div class="counts" id="counts"></div>
 </header>
 <section class="band start" id="start" aria-labelledby="start-t"><p class="lbl">Start here</p><h2 class="start-t" id="start-t">Listen to the tours</h2><p class="start-s" id="start-s">Narrated episodes that walk one thread of the map at a time, grading every claim as they go.</p><div class="start-btns"><button class="start-play" data-start="first"><b>▶&#xFE0E; Start with Episode 1</b><span id="start-first"></span></button><button class="start-play alt" data-start="latest"><b id="start-latest-n">Latest episode</b><span id="start-latest"></span></button><button class="start-all" data-start="all">All episodes →</button></div></section>
-<details class="band ctlwrap" id="ctlwrap"><summary>Search and filters</summary>
+<div class="dock"><div class="band menubar"><button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="views" aria-label="Choose a view"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="menu-cur">Web</span></button><details class="ctlwrap" id="ctlwrap"><summary aria-label="Search and filters"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search and filters</span></summary>
 <div class="controls">
   <input id="q" type="search" placeholder="Find a name" aria-label="Find a name" autocomplete="off">
   <div class="chips" id="tiers"></div>
@@ -286,9 +304,7 @@ td.tier{white-space:nowrap}
     <span id="tstat" aria-live="polite"></span>
   </div>
   <details id="gwrap" open><summary>Highlight a group</summary><div class="chips" id="groups"></div></details>
-</div>
-</details>
-<div class="dock"><div class="band menubar"><button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="views" aria-label="Choose a view"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="menu-cur">Web</span></button></div><nav class="views-menu" id="views" aria-label="Ways to explore" hidden><button data-v="web" aria-selected="true">Web</button><button data-v="groups" aria-selected="false">Groups</button><button data-v="audio" aria-selected="false">Episodes</button><button data-v="time" aria-selected="false">Timeline</button><button data-v="clusters" aria-selected="false">Clusters</button><button data-v="paths" aria-selected="false">Paths</button><button data-v="matrix" aria-selected="false">Matrix</button></nav><div class="band mini" id="mini"><button class="mp-btn" id="mp-play" aria-label="Play">▶&#xFE0E;</button><button class="mp-btn mp-back" id="mp-back" aria-label="Back 15 seconds">↺15</button><div class="mp-mid"><button class="mp-title" id="mp-title" aria-label="Open the Episodes tab"></button><div class="mp-bar" id="mp-bar" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mp-fill"></i></div></div><span class="mp-time" id="mp-time"></span></div></div>
+</div></details></div><nav class="views-menu" id="views" aria-label="Ways to explore" hidden><button data-v="web" aria-selected="true">Web</button><button data-v="groups" aria-selected="false">Groups</button><button data-v="audio" aria-selected="false">Episodes</button><button data-v="time" aria-selected="false">Timeline</button><button data-v="clusters" aria-selected="false">Clusters</button><button data-v="paths" aria-selected="false">Paths</button><button data-v="matrix" aria-selected="false">Matrix</button></nav><div class="band mini" id="mini"><button class="mp-btn" id="mp-play" aria-label="Play">▶&#xFE0E;</button><button class="mp-btn mp-back" id="mp-back" aria-label="Back 15 seconds">↺15</button><div class="mp-mid"><button class="mp-title" id="mp-title" aria-label="Open the Episodes tab"></button><div class="mp-bar" id="mp-bar" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mp-fill"></i></div></div><span class="mp-time" id="mp-time"></span></div></div>
 <div class="stage">
   <div id="tbar"></div><div class="fig" id="fig"><svg id="web" role="img" aria-label="Network of connections"></svg></div>
   <div class="hint">Drag to pan, pinch or scroll to zoom, drag a name to move it · R random · P tour</div>
@@ -1978,8 +1994,8 @@ window.SC={G,N,E,byId,TN,state,node,link,svg,zoom,fig,render,focusOn,fit,stopTou
 render();
 }
 </script>
-<script src="views.js?v=20261220f"></script>
-<script src="episodes.js?v=20261220e"></script>
+<script src="views.js?v=20261220g"></script>
+<script src="episodes.js?v=20261220g"></script>
 <script>
 {const S=window.SC;if(S){
 const {N,E,G,TYL,esc,byId}=S;

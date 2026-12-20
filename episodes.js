@@ -61,8 +61,13 @@ panel.addEventListener('click',ev=>{const b=ev.target.closest('[data-ep]');if(!b
 
 /* pinned mini player under the tabs: same audio element, visible on every tab */
 const mp={play:document.getElementById('mp-play'),back:document.getElementById('mp-back'),title:document.getElementById('mp-title'),bar:document.getElementById('mp-bar'),fill:document.getElementById('mp-fill'),time:document.getElementById('mp-time')};
+
+function mpMarquee(label){const t=mp.title;
+ t.innerHTML=`<span class="mq"><span>${esc(label)}</span><span aria-hidden="true">${esc(label)}</span></span>`;t.classList.add('run');
+ requestAnimationFrame(()=>{const s=t.querySelector('.mq span');if(s)t.style.setProperty('--mq-d',Math.max(8,s.offsetWidth/34)+'s')})}
+addEventListener('resize',()=>{if(cur&&mp.title){mp.title.dataset.label='';mpDraw()}});
 function mpDraw(){if(!cur||!mp.play)return;const d=audio.duration,t=audio.currentTime||0;
- mp.title.textContent=`${cur.n}. ${cur.title}`;
+ {const label=`${cur.n}. ${cur.title}`;if(mp.title.dataset.label!==label){mp.title.dataset.label=label;mpMarquee(label)}}
  mp.play.textContent=audio.paused?'▶\uFE0E':'❚❚';mp.play.setAttribute('aria-label',audio.paused?'Play':'Pause');mp.play.classList.toggle('on',!audio.paused);
  const pct=isFinite(d)&&d>0?t/d*100:0;mp.fill.style.width=pct+'%';mp.bar.setAttribute('aria-valuenow',Math.round(pct));
  mp.time.textContent=isFinite(d)?'-'+fmtT(Math.max(0,d-t)):''}
