@@ -1849,6 +1849,7 @@ const sim=d3.forceSimulation(N)
  .force('x',d3.forceX(d=>anchor[d.g][0]).strength(.09))
  .force('y',d3.forceY(d=>anchor[d.g][1]).strength(.09))
  .force('col',d3.forceCollide(d=>d.w/2+6).strength(.9))
+ .velocityDecay(.72).alphaDecay(.06)
  .stop();
 for(let i=0;i<400;i++)sim.tick();
 const pos=()=>{link.attr('d',d=>`M${d.source.x},${d.source.y}L${d.target.x},${d.target.y}`);node.attr('transform',d=>`translate(${d.x},${d.y})`)};
@@ -1862,10 +1863,16 @@ const fit=()=>{w=fig.clientWidth;h=fig.clientHeight;let set=N;if(w<600&&state.se
 fit();
 const ro=new ResizeObserver(()=>fit());ro.observe(fig);
 
-node.call(d3.drag()
- .on('start',(ev,d)=>{if(!ev.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y})
- .on('drag',(ev,d)=>{d.fx=ev.x;d.fy=ev.y})
- .on('end',(ev,d)=>{if(!ev.active)sim.alphaTarget(0);d.fx=null;d.fy=null}));
+/* calm dragging: nothing moves until a deliberate 8px pull, the web reacts gently,
+   and the node stays where it is dropped instead of springing the whole graph around */
+const scr=ev=>{const e=ev.sourceEvent||{},p=e.changedTouches?e.changedTouches[0]:e;return [p.clientX||0,p.clientY||0]};
+node.call(d3.drag().clickDistance(10)
+ .on('start',(ev,d)=>{const s=scr(ev);d._dx=s[0];d._dy=s[1];d._live=false})
+ .on('drag',(ev,d)=>{
+   if(!d._live){const s=scr(ev);if(Math.hypot(s[0]-d._dx,s[1]-d._dy)<10)return;d._live=true;sim.alphaTarget(.025).restart()}
+   d.fx=ev.x;d.fy=ev.y})
+ .on('end',(ev,d)=>{if(!d._live)return;d._live=false;sim.alphaTarget(0);d.x=d.fx;d.y=d.fy;d.vx=d.vy=0;
+   setTimeout(()=>{d.fx=null;d.fy=null},900)}));
 node.on('click',(ev,d)=>{tab='p';state.sel=state.sel===d.id?null:d.id;render()});
 node.on('keydown',(ev,d)=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();state.sel=d.id;render()}});
 svg.on('click',ev=>{if(ev.target===svg.node()){state.sel=null;render()}});
