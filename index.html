@@ -350,7 +350,7 @@ td.tier{white-space:nowrap}
 <section class="band vpanel" id="v-matrix" hidden><h2>Group matrix</h2><p class="note">How many threads join each pair of groups. Stronger purple means more threads; the bar under each count shows how much of it is documented. Tap a cell to read its threads. The grade filters above apply.</p><div class="scroll"><table class="mx" id="mx"></table></div><h3 class="lbl">Most connected groups</h3><div id="mrank"></div><div id="mout"></div></section>
 <section class="band vpanel" id="v-clusters" hidden><h2>Detected clusters</h2><p class="note">Communities found from the threads alone with the Louvain method, which knows nothing about your groups. The bubbles above are recolored by cluster. Compare them with your groups to find splits, merges and bridges. Tap a cluster name to isolate it on the web.</p><div class="chips" id="cmode"><button class="chip" data-m="all" aria-pressed="true">All threads, weighted by grade</button><button class="chip" data-m="doc" aria-pressed="false">Documented threads only</button></div><div id="cout"></div></section>
 <section class="band vpanel" id="v-groups" hidden><h2>Groups</h2><p class="note">The map's twelve groups, each with a summary, its grade counts, the groups it ties to most and its most connected names. Tap a name to jump to it, or highlight a whole group on the web.</p><div class="gcards" id="gcards"></div></section>
-<section class="band vpanel" id="v-audio" hidden><h2>Episodes</h2><p class="note">Audio tours of the map: one thread per episode, narrated start to finish. Every claim is graded Documented, Plausible or Speculative, and the grades are read in a second voice. Tap a name under the player to jump to it on the web.</p>
+<section class="band vpanel" id="v-audio" hidden><h2>Episodes</h2><p class="note">Audio tours of the map: one thread per episode, narrated start to finish. Every claim is graded Documented, Plausible or Speculative, and the grades are read in a second voice. Tap a name under the player to jump to it on the web. The music bed uses binaural beats, so listen on headphones, and not while driving.</p>
 <div class="ep-player"><div id="ep-now"></div><audio id="ep-audio" controls preload="metadata"></audio><h3 class="lbl">On the map</h3><div class="chips" id="ep-map"></div></div>
 <h3 class="lbl" id="ep-arch">Archive</h3><ol class="ep-list" id="ep-list"></ol></section>
 <section class="band"><details class="fold">
@@ -2060,7 +2060,7 @@ render();
 </script>
 <script src="views.js?v=20261220i"></script>
 <script src="stars.js?v=7"></script>
-<script src="episodes.js?v=20261220j"></script>
+<script src="episodes.js?v=20261220k"></script>
 <script>
 {const S=window.SC;if(S){
 const {N,E,G,TYL,esc,byId}=S;
