@@ -37,7 +37,7 @@ html{scroll-snap-type:y proximity}
 header .screen{min-height:100vh;min-height:100svh;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;position:relative}
 header .hero{display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,7vh,88px);margin:0 calc(-1*var(--padx,0px));padding:clamp(48px,8vh,96px) var(--padx,0px);overflow:hidden}
 header .hero>h1,header .hero>.intro{position:relative;z-index:1}
-.start{scroll-snap-align:start}.snap-dock{height:0;scroll-snap-align:start}#stars{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.start{scroll-snap-align:start}.snap-dock{height:0;scroll-snap-align:start}.snap-end{height:0;scroll-snap-align:end}#stars{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 h1.wm{margin:0;line-height:0;color:var(--red)}h1.wm svg{display:block;width:min(72%,440px,42vh);height:auto}
 h1{font:400 clamp(26px,5.4vw,46px)/.95 "JetBrains Mono","Courier New",monospace;margin:0;letter-spacing:-.03em;color:var(--red)}
 .lede{margin:8px 0 0;max-width:62ch;color:var(--ink);font:italic 400 15px/1.55 "Red Hat Mono","Courier New",monospace}
@@ -57,7 +57,7 @@ h1{font:400 clamp(26px,5.4vw,46px)/.95 "JetBrains Mono","Courier New",monospace;
 .chip svg{width:30px;height:8px}
 .sw{width:12px;height:12px;border-radius:50%;border:1px solid var(--ink)}
 .stage{position:relative;border-top:1px solid var(--rule);border-bottom:2px solid var(--ink)}
-.fig{position:relative;height:clamp(520px,74vh,860px);touch-action:none}
+.fig{position:relative;height:clamp(520px,74vh,860px);touch-action:pan-y}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab;background:var(--bg);will-change:transform}
 .node rect{stroke:var(--bg);stroke-width:1.5}
 .node text{font:400 12px "Martian Mono","Courier New",monospace;fill:#141414;pointer-events:none}
@@ -68,6 +68,7 @@ h1{font:400 clamp(26px,5.4vw,46px)/.95 "JetBrains Mono","Courier New",monospace;
 .link.t-p{stroke-dasharray:7 5}
 .link.t-s{stroke-dasharray:1.5 5;stroke-linecap:round;stroke:var(--mute)}
 .link.hot{stroke:var(--hl);stroke-width:2.6}
+.zctl{position:absolute;right:max(4vw,16px);bottom:12px;display:flex;gap:6px;z-index:3}.zctl button{width:36px;height:36px;border-radius:50%;border:1px solid var(--meta);background:var(--bg);color:var(--meta);font:400 18px/1 "JetBrains Mono",monospace;cursor:pointer;display:grid;place-items:center;padding:0}.zctl button:hover{background:var(--meta);color:var(--bg)}
 .hint{position:absolute;left:max(4vw,16px);bottom:12px;font:400 10px "Martian Mono","Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--meta);pointer-events:none}
 #card{position:absolute;top:32px;right:max(2vw,16px);width:min(430px,46%);max-height:calc(100% - 96px);overflow:auto;background:var(--panel);border:2px solid var(--hl);border-radius:18px;padding:18px 20px}
 #card h2{font:400 23px/1.05 "JetBrains Mono","Courier New",monospace;letter-spacing:-.01em;margin:0}
@@ -314,8 +315,8 @@ td.tier{white-space:nowrap}
   <details id="gwrap" open><summary>Highlight a group</summary><div class="chips" id="groups"></div></details>
 </div></details></div><nav class="views-menu" id="views" aria-label="Ways to explore" hidden><button data-v="web" aria-selected="true">Web</button><button data-v="groups" aria-selected="false">Groups</button><button data-v="audio" aria-selected="false">Episodes</button><button data-v="time" aria-selected="false">Timeline</button><button data-v="clusters" aria-selected="false">Clusters</button><button data-v="paths" aria-selected="false">Paths</button><button data-v="matrix" aria-selected="false">Matrix</button></nav><div class="band mini" id="mini"><button class="mp-btn" id="mp-play" aria-label="Play">▶&#xFE0E;</button><button class="mp-btn mp-back" id="mp-back" aria-label="Back 15 seconds">↺15</button><div class="mp-mid"><button class="mp-title" id="mp-title" aria-label="Open the Episodes tab"></button><div class="mp-bar" id="mp-bar" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mp-fill"></i></div></div><span class="mp-time" id="mp-time"></span></div></div>
 <div class="stage">
-  <div id="tbar"></div><div class="fig" id="fig"><svg id="web" role="img" aria-label="Network of connections"></svg></div>
-  <div class="hint">Drag to pan, pinch or scroll to zoom, drag a name to move it · R random · P tour</div>
+  <div id="tbar"></div><div class="fig" id="fig"><svg id="web" role="img" aria-label="Network of connections"></svg><div class="zctl" id="zctl" role="group" aria-label="Zoom the web"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit" aria-label="Fit the web" title="Fit">&#x2922;</button></div></div>
+  <div class="hint">Pinch or use + and − to zoom, two fingers or Shift-drag to pan, drag a name to move it · R random · P tour</div>
   <aside id="card" aria-live="polite"></aside>
 </div>
 <section class="band vpanel" id="v-paths" hidden><h2>Path finder</h2><p class="note">Pick two names to find the shortest chains between them. A chain is only as strong as its weakest thread, so each one is graded by that thread: first using documented threads only, then adding plausible ones, then any grade.</p><div class="pf"><label>From<select id="pa"></select></label><button class="chip" id="pswap" aria-label="Swap the two names">⇄ Swap</button><label>To<select id="pb"></select></label></div><div id="pout"></div></section>
@@ -371,6 +372,7 @@ td.tier{white-space:nowrap}
   <div class="ixctl"><input id="ixq" type="search" placeholder="Filter names" aria-label="Filter the index" autocomplete="off"><select id="ixg" aria-label="Group"><option value="">All groups</option></select><select id="ixt" aria-label="Type"><option value="">All types</option></select><span class="gstat" id="ixc"></span></div>
   <div class="scroll"><table class="ix"><thead><tr><th data-k="name"><button>Name</button></th><th class="ixt" data-k="type"><button>Type</button></th><th class="ixg" data-k="group"><button>Group</button></th><th class="n" data-k="a"><button>Threads</button></th><th class="n" data-k="d"><button title="Documented">Doc</button></th><th class="n" data-k="p"><button title="Plausible">Pla</button></th><th class="n" data-k="s"><button title="Speculative">Spe</button></th></tr></thead><tbody id="ixb"></tbody></table></div>
 </details></section>
+<div class="snap-end" aria-hidden="true"></div>
 <script src="profiles.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script>
@@ -1857,8 +1859,14 @@ pos();
 sim.on('tick',pos);
 if(document.fonts)document.fonts.ready.then(()=>{node.each(measure);sim.force('col').radius(d=>d.w/2+6);sim.alpha(.12).restart()});
 
-const zoom=d3.zoom().scaleExtent([.2,3]).on('zoom',ev=>root.attr('transform',ev.transform));
-svg.call(zoom).on('dblclick.zoom',null);
+/* the empty space behind the web scrolls the page: one-finger drags, mouse drags and plain wheel scrolling pass through.
+   Pinch (two fingers, or ctrl/trackpad pinch) zooms, two-finger drag pans, Shift-drag pans on desktop, and the +/- buttons zoom. */
+const zoom=d3.zoom().scaleExtent([.2,3])
+ .filter(ev=>ev.type==='wheel'?ev.ctrlKey:ev.type.startsWith('touch')?(ev.touches&&ev.touches.length>1):(ev.shiftKey&&!ev.button))
+ .on('zoom',ev=>root.attr('transform',ev.transform));
+svg.call(zoom).on('dblclick.zoom',null);svg.style('touch-action','pan-y').style('cursor','default');
+document.getElementById('zctl').addEventListener('click',ev=>{const b=ev.target.closest('[data-z]');if(!b)return;const z=b.dataset.z;
+ if(z==='fit'){fit();return}svg.transition().duration(reduce.matches?0:300).call(zoom.scaleBy,z==='in'?1.4:1/1.4)});
 const fit=()=>{w=fig.clientWidth;h=fig.clientHeight;let set=N;if(w<600&&state.sel){const ids=new Set([state.sel]);E.forEach(e=>{if(e.source.id===state.sel)ids.add(e.target.id);if(e.target.id===state.sel)ids.add(e.source.id)});set=N.filter(n=>ids.has(n.id))}const xs=set.map(n=>n.x),ys=set.map(n=>n.y);const x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-30,y1=Math.max(...ys)+30;const side=w>760?Math.min(450,w*.46):0;const k=Math.min((w-side)/(x1-x0),h/(y1-y0),1.1);svg.call(zoom.transform,d3.zoomIdentity.translate((w-side)/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k))};
 fit();
 const ro=new ResizeObserver(()=>fit());ro.observe(fig);
