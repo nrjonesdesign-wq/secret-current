@@ -45,8 +45,11 @@ function goTo(id){if(!byId[id])return;stopTour();if(view!=='clusters')setView('w
 
 
 /* groups: one card per group, with a button to highlight it on the web */
+const gOpen=new Set();
 function drawGroups(){const el=document.getElementById('gcards');if(!el||!window.SC.groupCard)return;
- el.innerHTML=Object.keys(G).map(k=>window.SC.groupCard(k).replace(/<\/div>$/,`<button class="chip ghl" data-hl="${k}" style="--c:var(--g-${k})"><span class="sw" style="background:var(--g-${k})"></span>Highlight on the web</button></div>`)).join('')}
+ el.innerHTML=Object.keys(G).map(k=>{const h=window.SC.groupCard(k),i=h.indexOf('</h2>')+5,n=(h.match(/<p class="gstat">(\d+) names/)||[])[1];
+  return `<details class="grp" data-k="${k}"${gOpen.has(k)?' open':''}><summary>${h.slice(h.indexOf('<h2>'),i).replace(/<\/span>([^<]*)<\/h2>/,'</span><span class="gname">$1</span></h2>').replace('</h2>',`<span class="gcount">${n?n+' names':''}</span><span class="gtog" aria-hidden="true"></span></h2>`)}</summary><div class="gbody">${h.slice(i,-6)}<button class="chip ghl" data-hl="${k}" style="--c:var(--g-${k})"><span class="sw" style="background:var(--g-${k})"></span>Highlight on the web</button></div></details>`}).join('');
+ el.querySelectorAll('details.grp').forEach(d=>d.addEventListener('toggle',()=>{d.open?gOpen.add(d.dataset.k):gOpen.delete(d.dataset.k)}))}
 {const gc=document.getElementById('gcards');if(gc)gc.addEventListener('click',ev=>{
  const go=ev.target.closest('[data-go]');if(go){goTo(go.dataset.go);return}
  const hl=ev.target.closest('[data-hl]');if(!hl)return;const k=hl.dataset.hl;
