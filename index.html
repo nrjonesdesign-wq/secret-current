@@ -123,6 +123,21 @@ td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
 td.pair{font:400 15px/1.25 "JetBrains Mono","Courier New",monospace;letter-spacing:-.01em;width:22%}
 td.tier{white-space:nowrap}
 .note{font-size:14px;color:var(--mute);max-width:75ch}
+.ep-player{border:1.5px solid var(--ink);padding:18px clamp(14px,3vw,24px) 20px;max-width:760px;background:var(--panel)}
+.ep-player .lbl{margin:0 0 6px}.ep-player h3.lbl{margin:22px 0 10px}
+.ep-t{font:400 clamp(22px,4vw,30px)/1.15 "Red Hat Text",-apple-system,sans-serif;margin:0 0 6px}
+.ep-m{font:400 11px "Martian Mono","Courier New",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.ep-s{margin:0 0 16px;max-width:62ch}
+#ep-audio{width:100%;display:block;color-scheme:dark}
+#ep-map .chip{min-height:36px;padding:4px 12px;font-size:10px;text-transform:none;letter-spacing:.02em}
+.ep-list{list-style:none;margin:0;padding:0;max-width:760px;border-top:1.5px solid var(--ink)}
+.ep-list li{border-bottom:1px solid var(--rule)}
+.ep-row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:3ch minmax(0,1fr) 44px;gap:14px;align-items:center;width:100%;min-height:60px;padding:10px 4px;cursor:pointer}
+.ep-row:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.ep-n{font:400 13px "JetBrains Mono","Courier New",monospace;color:var(--mute)}
+.ep-rt b{display:block;font-weight:500}.ep-rt span{font:400 10.5px "Martian Mono","Courier New",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.ep-go{justify-self:end;width:36px;height:36px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:11px}
+.ep-list li.on .ep-n,.ep-list li.on b{color:var(--meta)}.ep-list li.on .ep-go{border-color:var(--meta);color:var(--meta)}
 #tour{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #tour .chip svg{width:14px;height:14px}
 #tour .chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
@@ -227,7 +242,7 @@ td.tier{white-space:nowrap}
   <details id="gwrap" open><summary>Highlight a group</summary><div class="chips" id="groups"></div></details>
 </div>
 </details>
-<nav class="band views" id="views" role="tablist" aria-label="Ways to explore"><button role="tab" data-v="web" aria-selected="true">Web</button><button role="tab" data-v="paths" aria-selected="false">Paths</button><button role="tab" data-v="time" aria-selected="false">Timeline</button><button role="tab" data-v="matrix" aria-selected="false">Matrix</button><button role="tab" data-v="clusters" aria-selected="false">Clusters</button></nav>
+<nav class="band views" id="views" role="tablist" aria-label="Ways to explore"><button role="tab" data-v="web" aria-selected="true">Web</button><button role="tab" data-v="paths" aria-selected="false">Paths</button><button role="tab" data-v="time" aria-selected="false">Timeline</button><button role="tab" data-v="matrix" aria-selected="false">Matrix</button><button role="tab" data-v="clusters" aria-selected="false">Clusters</button><button role="tab" data-v="audio" aria-selected="false">Episodes</button></nav>
 <div class="stage">
   <div id="tbar"></div><div class="fig" id="fig"><svg id="web" role="img" aria-label="Network of connections"></svg></div>
   <div class="hint">Drag to pan, pinch or scroll to zoom, drag a name to move it · R random · P tour</div>
@@ -237,6 +252,9 @@ td.tier{white-space:nowrap}
 <section class="band vpanel" id="v-time" hidden><h2>Timeline</h2><p class="note" id="tnote"></p><div class="pf"><label>Group<select id="tg"><option value="">All groups</option></select></label></div><div class="tbars" id="tbars"></div><div class="tax" id="tax"></div><div id="tout"></div></section>
 <section class="band vpanel" id="v-matrix" hidden><h2>Group matrix</h2><p class="note">How many threads join each pair of groups. Stronger purple means more threads; the bar under each count shows how much of it is documented. Tap a cell to read its threads. The grade filters above apply.</p><div class="scroll"><table class="mx" id="mx"></table></div><h3 class="lbl">Most connected groups</h3><div id="mrank"></div><div id="mout"></div></section>
 <section class="band vpanel" id="v-clusters" hidden><h2>Detected clusters</h2><p class="note">Communities found from the threads alone with the Louvain method, which knows nothing about your groups. The bubbles above are recolored by cluster. Compare them with your groups to find splits, merges and bridges. Tap a cluster name to isolate it on the web.</p><div class="chips" id="cmode"><button class="chip" data-m="all" aria-pressed="true">All threads, weighted by grade</button><button class="chip" data-m="doc" aria-pressed="false">Documented threads only</button></div><div id="cout"></div></section>
+<section class="band vpanel" id="v-audio" hidden><h2>Episodes</h2><p class="note">Audio tours of the map: one thread per episode, narrated start to finish. Every claim is graded Documented, Plausible or Speculative, and the grades are read in a second voice. Tap a name under the player to jump to it on the web.</p>
+<div class="ep-player"><div id="ep-now"></div><audio id="ep-audio" controls preload="metadata"></audio><h3 class="lbl">On the map</h3><div class="chips" id="ep-map"></div></div>
+<h3 class="lbl" id="ep-arch">Archive</h3><ol class="ep-list" id="ep-list"></ol></section>
 <section class="band"><details class="fold">
   <summary><h2>How the Threads Are Graded</h2></summary>
   <div class="key">
@@ -1894,6 +1912,7 @@ render();
 }
 </script>
 <script src="views.js"></script>
+<script src="episodes.js"></script>
 <script>
 {const S=window.SC;if(S){
 const {N,E,G,TYL,esc,byId}=S;
