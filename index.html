@@ -123,6 +123,17 @@ td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
 td.pair{font:400 15px/1.25 "JetBrains Mono","Courier New",monospace;letter-spacing:-.01em;width:22%}
 td.tier{white-space:nowrap}
 .note{font-size:14px;color:var(--mute);max-width:75ch}
+.menubar{display:flex;align-items:center;padding-top:6px;padding-bottom:6px;border-bottom:1.5px solid var(--ink)}
+.menu-btn{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 4px;background:none;border:0;color:var(--ink);cursor:pointer;font:400 12px "Martian Mono","Courier New",monospace;letter-spacing:.06em;text-transform:uppercase}
+.menu-btn span{color:var(--meta)}
+.menu-btn[aria-expanded=true] svg{color:var(--meta)}
+.menu-btn:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.views-menu{position:absolute;left:0;right:0;top:57px;z-index:40;background:var(--bg);border-bottom:2px solid var(--ink);box-shadow:0 18px 30px rgba(0,0,0,.6);padding:4px max(4vw,16px) 12px}
+.views-menu[hidden]{display:none}
+.views-menu button{display:flex;align-items:center;width:100%;min-height:52px;padding:0 0 0 14px;background:none;border:0;border-left:3px solid transparent;border-bottom:1px solid var(--rule);color:var(--ink);font:400 13px "Martian Mono","Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-align:left}
+.views-menu button:last-child{border-bottom:0}
+.views-menu button[aria-selected=true]{color:var(--meta);border-left-color:var(--red)}
+.views-menu button:focus-visible{outline:2px solid var(--hl);outline-offset:-2px}
 .dock{position:sticky;top:0;z-index:30;background:var(--bg)}
 .band.mini{display:grid;grid-template-columns:40px 44px minmax(0,1fr) auto;align-items:center;gap:8px;padding-top:8px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
 .mp-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:none;color:var(--ink);font-size:13px;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -277,7 +288,7 @@ td.tier{white-space:nowrap}
   <details id="gwrap" open><summary>Highlight a group</summary><div class="chips" id="groups"></div></details>
 </div>
 </details>
-<div class="dock"><nav class="band views" id="views" role="tablist" aria-label="Ways to explore"><button role="tab" data-v="web" aria-selected="true">Web</button><button role="tab" data-v="audio" aria-selected="false">Episodes</button><button role="tab" data-v="paths" aria-selected="false">Paths</button><button role="tab" data-v="time" aria-selected="false">Timeline</button><button role="tab" data-v="matrix" aria-selected="false">Matrix</button><button role="tab" data-v="clusters" aria-selected="false">Clusters</button><button role="tab" data-v="groups" aria-selected="false">Groups</button></nav><div class="band mini" id="mini"><button class="mp-btn" id="mp-play" aria-label="Play">▶&#xFE0E;</button><button class="mp-btn mp-back" id="mp-back" aria-label="Back 15 seconds">↺15</button><div class="mp-mid"><button class="mp-title" id="mp-title" aria-label="Open the Episodes tab"></button><div class="mp-bar" id="mp-bar" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mp-fill"></i></div></div><span class="mp-time" id="mp-time"></span></div></div>
+<div class="dock"><div class="band menubar"><button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="views" aria-label="Choose a view"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="menu-cur">Web</span></button></div><nav class="views-menu" id="views" aria-label="Ways to explore" hidden><button data-v="web" aria-selected="true">Web</button><button data-v="audio" aria-selected="false">Episodes</button><button data-v="paths" aria-selected="false">Paths</button><button data-v="time" aria-selected="false">Timeline</button><button data-v="matrix" aria-selected="false">Matrix</button><button data-v="clusters" aria-selected="false">Clusters</button><button data-v="groups" aria-selected="false">Groups</button></nav><div class="band mini" id="mini"><button class="mp-btn" id="mp-play" aria-label="Play">▶&#xFE0E;</button><button class="mp-btn mp-back" id="mp-back" aria-label="Back 15 seconds">↺15</button><div class="mp-mid"><button class="mp-title" id="mp-title" aria-label="Open the Episodes tab"></button><div class="mp-bar" id="mp-bar" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mp-fill"></i></div></div><span class="mp-time" id="mp-time"></span></div></div>
 <div class="stage">
   <div id="tbar"></div><div class="fig" id="fig"><svg id="web" role="img" aria-label="Network of connections"></svg></div>
   <div class="hint">Drag to pan, pinch or scroll to zoom, drag a name to move it · R random · P tour</div>
@@ -1967,8 +1978,8 @@ window.SC={G,N,E,byId,TN,state,node,link,svg,zoom,fig,render,focusOn,fit,stopTou
 render();
 }
 </script>
-<script src="views.js?v=20261220c"></script>
-<script src="episodes.js?v=20261220d"></script>
+<script src="views.js?v=20261220e"></script>
+<script src="episodes.js?v=20261220e"></script>
 <script>
 {const S=window.SC;if(S){
 const {N,E,G,TYL,esc,byId}=S;

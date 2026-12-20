@@ -69,7 +69,7 @@ function mpDraw(){if(!cur||!mp.play)return;const d=audio.duration,t=audio.curren
 if(mp.play){
  mp.play.addEventListener('click',()=>{audio.paused?audio.play().catch(()=>{}):audio.pause()});
  mp.back.addEventListener('click',()=>{audio.currentTime=Math.max(0,audio.currentTime-15)});
- mp.title.addEventListener('click',()=>{const t=document.querySelector('#views [data-v="audio"]');if(t)t.click();document.getElementById('views').scrollIntoView({block:'start'})});
+ mp.title.addEventListener('click',()=>{const t=document.querySelector('#views [data-v="audio"]');if(t)t.click();document.querySelector('.dock').scrollIntoView({block:'start'})});
  const seek=e=>{const r=mp.bar.getBoundingClientRect();const x=Math.min(1,Math.max(0,((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width));if(isFinite(audio.duration))audio.currentTime=x*audio.duration};
  let drag=false;mp.bar.addEventListener('pointerdown',e=>{drag=true;mp.bar.setPointerCapture(e.pointerId);seek(e)});
  mp.bar.addEventListener('pointermove',e=>{if(drag)seek(e)});mp.bar.addEventListener('pointerup',()=>{drag=false});
@@ -86,12 +86,12 @@ if(mp.play){
  const st=document.getElementById('start');
  if(st)st.addEventListener('click',ev=>{const b=ev.target.closest('[data-start]');if(!b)return;const k=b.dataset.start;
   const tab=document.querySelector('#views [data-v="audio"]');
-  if(k==='all'){if(tab)tab.click();document.getElementById('views').scrollIntoView({block:'start'});return}
+  if(k==='all'){if(tab)tab.click();document.querySelector('.dock').scrollIntoView({block:'start'});return}
   load(k==='first'?first:latest,true);requestAnimationFrame(()=>document.querySelector('.dock').scrollIntoView({behavior:'smooth',block:'start'}))});
 }
 load(EPISODES[0],false);
 mpDraw();
-if(location.hash==='#episodes'){const t=document.querySelector('#views [data-v="audio"]');if(t){t.click();requestAnimationFrame(()=>document.getElementById('views').scrollIntoView({block:'start'}))}}
+if(location.hash==='#episodes'){const t=document.querySelector('#views [data-v="audio"]');if(t){t.click();requestAnimationFrame(()=>document.querySelector('.dock').scrollIntoView({block:'start'}))}}
 document.querySelector('#views [data-v="audio"]').addEventListener('click',()=>{if(location.hash!=='#episodes')history.replaceState(null,'','#episodes')});
 document.querySelectorAll('#views [data-v]:not([data-v="audio"])').forEach(b=>b.addEventListener('click',()=>{if(location.hash==='#episodes')history.replaceState(null,'',location.pathname+location.search)}));
 })();

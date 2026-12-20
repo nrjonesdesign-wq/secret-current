@@ -8,9 +8,21 @@ let view='web';
 const GSH={occult:'Occult',intel:'Intel',ufo:'UFO',counter:'Counter',consc:'Mind',psy:'Psyche',tech:'Tech',media:'Media',strange:'Strange',right:'Right',east:'East',faith:'Religion'};
 const TR={d:3,p:2,s:1};
 function zoomSet(set){if(!set.length)return;const w=fig.clientWidth,h=fig.clientHeight;const side=w>760?Math.min(450,w*.46):0,vw=w-side;const xs=set.map(m=>m.x),ys=set.map(m=>m.y);const x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-30,y1=Math.max(...ys)+30;const k=Math.max(.25,Math.min(vw/(x1-x0),h/(y1-y0),1.1));svg.transition().duration(reduce.matches?0:600).call(zoom.transform,d3.zoomIdentity.translate(vw/2-k*(x0+x1)/2,h/2-k*(y0+y1)/2).scale(k))}
+
+/* hamburger menu for the views */
+const menuBtn=document.getElementById('menu-btn'),menuEl=document.getElementById('views');
+function menuClose(){if(!menuEl||menuEl.hidden)return;menuEl.hidden=true;menuBtn.setAttribute('aria-expanded','false')}
+function menuOpen(){menuEl.hidden=false;menuBtn.setAttribute('aria-expanded','true');const s=menuEl.querySelector('[aria-selected=true]')||menuEl.querySelector('button');if(s)s.focus({preventScroll:true})}
+if(menuBtn&&menuEl){
+ menuBtn.addEventListener('click',e=>{e.stopPropagation();menuEl.hidden?menuOpen():menuClose()});
+ menuEl.addEventListener('click',e=>{if(e.target.closest('[data-v]'))menuClose()});
+ document.addEventListener('click',e=>{if(!menuEl.hidden&&!e.target.closest('#views')&&!e.target.closest('#menu-btn'))menuClose()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menuEl.hidden){menuClose();menuBtn.focus()}});
+}
 function setView(v){
  view=v;
  document.querySelectorAll('#views [data-v]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===v)));
+ {const cur=document.querySelector(`#views [data-v="${v}"]`),lab=document.getElementById('menu-cur');if(cur&&lab)lab.textContent=cur.textContent;menuClose()}
  const web=v==='web'||v==='clusters';
  stageEl.hidden=!web;
  document.querySelectorAll('.vpanel').forEach(p=>{p.hidden=p.id!=='v-'+v});
