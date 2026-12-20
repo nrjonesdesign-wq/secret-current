@@ -4,7 +4,7 @@
 const EPISODES=[
 {n:9,title:"The Problem of the Public",date:"2026-12-20",file:"audio/ep09-the-problem-of-the-public.mp3",
  summary:"The CIA's Robertson Panel of 1953 decides the danger isn't in the sky but in the public mind: a science of mass panic built on a panic the newspapers mostly invented, a plan to debunk through Disney and the media, and secret spy planes the Air Force explained away as ice crystals.",
- nodes:["cia","bluebook","hynek","skunkworks"]},
+ nodes:["robertson","cia","bluebook","hynek","u2","skunkworks","nicap","condon"]},
 {n:8,title:"Case Closed",date:"2026-12-20",file:"audio/ep08-case-closed.mp3",
  summary:"Roswell in layers: a secret nuclear-listening balloon, a flying disc and a weather balloon, Marcel and Moore, the destroyed base records, the Air Force's dummies, a hoax autopsy and a dead man's affidavit that turned up in a Pentagon UFO study.",
  nodes:["roswell","nukes","mj12","doty","bigelow","aawsap","aaro"]},
@@ -13,7 +13,7 @@ const EPISODES=[
  nodes:["bennewitz","nukes","doty","howe","mj12","roswell","vallee","lazar","knapp","aaro"]},
 {n:6,title:"The Control System",date:"2026-12-20",file:"audio/ep06-the-control-system.mp3",
  summary:"Jacques Vallée, from an erased tape at the Paris Observatory to Hynek's Invisible College, Passport to Magonia, the ARPANET, the control-system idea and the contested Trinity crash book.",
- nodes:["vallee","hynek","bluebook","highstrange","marian","engelbart","arpanet","closeenc","bennewitz","doty","nolan","sol","trinity","kripal"]},
+ nodes:["vallee","hynek","bluebook","condon","highstrange","marian","engelbart","arpanet","closeenc","bennewitz","doty","nolan","sol","trinity","kripal"]},
 {n:5,title:"Access to Tools",date:"2026-12-19",file:"audio/ep05-access-to-tools.mp3",
  summary:"Stewart Brand's road from a Menlo Park LSD study to the Whole Earth Catalog, the Mother of All Demos, the WELL, the Global Business Network and the Pentagon's futurists.",
  nodes:["brand","alhubbard","harman","kesey","acidtests","engelbart","arpanet","vallee","barlow","wired"]},
