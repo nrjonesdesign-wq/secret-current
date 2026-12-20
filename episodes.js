@@ -55,7 +55,9 @@ function drawList(){
 }
 audio.addEventListener('loadedmetadata',()=>{const d=document.getElementById('ep-dur');if(d)d.textContent=' · '+fmtT(audio.duration)});
 audio.addEventListener('timeupdate',()=>{if(cur&&Math.floor(audio.currentTime)%5===0)store.set('sc-ep-'+cur.n,audio.currentTime)});
-audio.addEventListener('ended',()=>{if(!cur)return;store.set('sc-ep-'+cur.n,0);store.set('sc-ep-done-'+cur.n,'1');drawList()});
+const step=d=>EPISODES.find(e=>cur&&e.n===cur.n+d);
+audio.addEventListener('ended',()=>{if(!cur)return;store.set('sc-ep-'+cur.n,0);store.set('sc-ep-done-'+cur.n,'1');const nx=step(1);if(nx){store.set('sc-ep-'+nx.n,0);load(nx,true)}else drawList()});
+if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('nexttrack',()=>{const e=step(1);if(e)load(e,true)});navigator.mediaSession.setActionHandler('previoustrack',()=>{const e=step(-1);if(e)load(e,true)})}catch(e){}}
 audio.addEventListener('play',drawList);audio.addEventListener('pause',drawList);
 panel.addEventListener('click',ev=>{const b=ev.target.closest('[data-ep]');if(!b)return;const ep=EPISODES.find(e=>e.n===+b.dataset.ep);if(ep===cur){audio.paused?audio.play():audio.pause()}else load(ep,true)});
 
