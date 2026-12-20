@@ -9,7 +9,7 @@ function mk(born){let x,y,n=0;do{x=rnd(0,W);y=rnd(0,H)}while(box&&n++<30&&box.so
  life:rnd(7000,15000),t:born?rnd(0,8000):0,vx:rnd(-2.2,2.2),vy:rnd(-1.4,1.4)}}
 const wm=document.querySelector('h1.wm');let box=null;
 function size(){const o=cv.parentElement.getBoundingClientRect();
- box=[...cv.parentElement.querySelectorAll('h1.wm svg,.lede,.counts')].map(el=>{const h=el.getBoundingClientRect();return{x0:h.left-o.left-12,y0:h.top-o.top-10,x1:h.right-o.left+12,y1:h.bottom-o.top+10}});
+ box=[...cv.parentElement.querySelectorAll('h1.wm svg,.eye,.lede,.counts')].map(el=>{const h=el.getBoundingClientRect();return{x0:h.left-o.left-12,y0:h.top-o.top-10,x1:h.right-o.left+12,y1:h.bottom-o.top+10}});
  const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr|0;cv.height=H*dpr|0;
  const n=Math.max(14,Math.round(W*H/10000));stars=Array.from({length:n},()=>mk(true))}
 function draw(st,a){cx.globalAlpha=a;cx.fillStyle=cx.strokeStyle=st.c;const x=st.x,y=st.y;
