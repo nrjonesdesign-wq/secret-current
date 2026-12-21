@@ -63,6 +63,8 @@ const EPISODES=[
  summary:"Jack Parsons: the Caltech Suicide Squad and JPL, Crowley's Agape Lodge, the Babalon Working with L. Ron Hubbard, the yacht swindle, Scientology's cover story, Marjorie Cameron and the film underground, an explosion in Pasadena and the 'door' some say opened in 1946.",
  nodes:["parsons","jpl","crowley","hubbard","cameron","anger","scientology","psionics","roswell","trinity"]}
 ];
+EPISODES.sort((a,b)=>b.n-a.n); // newest first, always in number order
+
 
 (function(){
 const panel=document.getElementById('v-audio');if(!panel)return;
