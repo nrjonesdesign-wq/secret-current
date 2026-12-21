@@ -2087,6 +2087,7 @@ function prof(p){
  return `<div class="prof">${p.o.split('\n\n').map(x=>`<p>${esc(x)}</p>`).join('')}${p.me?`<div class="me"><b>Personal link · family account</b>${esc(p.me)}</div>`:''}<h3>Why it's on the map</h3><p class="why">${esc(p.w)}</p>${p.t.length?`<h3>Timeline</h3><dl class="tl">${p.t.map(([d,x])=>`<dt>${esc(d)}</dt><dd>${esc(x)}</dd>`).join('')}</dl>`:''}${p.q.length?`<h3>Contested claims</h3><ul class="q">${p.q.map(([g,x])=>`<li><span class="tag ${g}">${TN[g]}</span><span>${esc(x)}</span></li>`).join('')}</ul>`:''}${p.r.length?`<h3>Read more</h3><div class="rd">${p.r.map(readItem).join('')}</div>`:''}</div>`;
 }
 function render(){
+ if(typeof pinned!=='undefined'&&pinned&&pinned.id!==state.sel&&pinned!==held){pinned.fx=null;pinned.fy=null;pinned=null}
  const sel=state.sel;
  node.style('display',d=>typeOn(d)?null:'none');
  document.documentElement.style.setProperty('--hl',sel&&byId[sel]?`var(--g-${byId[sel].g})`:'var(--meta)');
@@ -2117,7 +2118,11 @@ const tbar=document.getElementById('tbar'),tplay=document.getElementById('tplay'
 const PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 const PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 const pool=()=>(state.hl.size?N.filter(inHl):N).filter(typeOn);
+let pinned=null;
 function focusOn(n){
+ // hold the selected name still so the sim can't drift it out of the centered view
+ if(pinned&&pinned!==n&&pinned!==held){pinned.fx=null;pinned.fy=null}
+ if(n!==held){n.fx=n.x;n.fy=n.y;n.vx=n.vy=0}pinned=n;
  w=fig.clientWidth;h=fig.clientHeight;
  const side=w>760?Math.min(450,w*.46):0,vw=w-side;
  const ids=new Set([n.id]);E.forEach(e=>{if(!edgeOn(e))return;if(e.source.id===n.id)ids.add(e.target.id);if(e.target.id===n.id)ids.add(e.source.id)});
@@ -2183,7 +2188,7 @@ render();
 </script>
 <script src="views.js?v=20261220i"></script>
 <script src="stars.js?v=7"></script>
-<script src="episodes.js?v=2026122017"></script>
+<script src="episodes.js?v=2026122020"></script>
 <script>
 {const S=window.SC;if(S){
 const {N,E,G,TYL,esc,byId}=S;
