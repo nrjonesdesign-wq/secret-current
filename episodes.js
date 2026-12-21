@@ -150,7 +150,7 @@ function drawStart(){
 }
 {const set=(id,t)=>{const el=document.getElementById(id);if(el)el.textContent=t};
  set('start-latest-n',`Latest · Episode ${latest.n}`);set('start-latest',latest.title);
- set('start-s',`Narrated episodes that walk one thread of the map at a time, grading every claim as they go. ${EPISODES.length} episodes so far, fifteen to twenty minutes each, best on headphones. Start at the beginning or jump in anywhere.`);
+ set('start-s',`Narrated episodes that walk one thread of the map at a time, grading every claim as they go. ${EPISODES.length} episodes so far, ten to twenty minutes each, best on headphones. Start at the beginning or jump in anywhere.`);
  const st=document.getElementById('start');
  if(st)st.addEventListener('click',ev=>{const b=ev.target.closest('[data-start]');if(!b)return;const k=b.dataset.start;
   const tab=document.querySelector('#views [data-v="audio"]');
