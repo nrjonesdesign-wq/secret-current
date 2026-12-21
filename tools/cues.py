@@ -59,7 +59,9 @@ def build(e,orig,tts):
             t+=d+after
     return cues
 out={}
-for e,orig in [(1,'ep1.md')]+[(k,f'ep{k}.md') for k in range(2,11)]:
+import os
+for e in [k for k in range(1,40) if os.path.exists(f'/home/claude/tts/ep{k}_voice.wav') and os.path.exists(f'/home/claude/tts/ep{k}-tts.md')]:
+    orig=f'ep{e}.md'
     out[e]=build(e,'/home/claude/tts/'+orig,f'/home/claude/tts/ep{e}-tts.md')
     print(e,len(out[e]),'cues; first:',[c[1] for c in out[e][:6]])
 json.dump(out,open('/tmp/cues.json','w'))
