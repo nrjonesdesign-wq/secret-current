@@ -2123,7 +2123,7 @@ function focusOn(n){
  const ids=new Set([n.id]);E.forEach(e=>{if(!edgeOn(e))return;if(e.source.id===n.id)ids.add(e.target.id);if(e.target.id===n.id)ids.add(e.source.id)});
  const set=N.filter(m=>ids.has(m.id));const xs=set.map(m=>m.x),ys=set.map(m=>m.y);
  const x0=Math.min(...xs)-90,x1=Math.max(...xs)+90,y0=Math.min(...ys)-30,y1=Math.max(...ys)+30;
- const k=Math.max(.45,Math.min(vw/(x1-x0),h/(y1-y0),1.1));
+ const k=1.5; // a fixed, close zoom on the selected name (its card lists the connections)
  // the selected name always sits at the exact center of the visible map
  const fx=n.x,fy=n.y;
  svg.transition().duration(reduce.matches?0:700).call(zoom.transform,d3.zoomIdentity.translate(vw/2-k*fx,h/2-k*fy).scale(k));
