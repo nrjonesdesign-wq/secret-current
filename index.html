@@ -759,7 +759,30 @@ const N=[
 ["robertson", "Robertson Panel", "intel", "CIA scientific panel on UFOs, January 1953; recommended debunking"],
 ["condon", "Condon Committee", "ufo", "University of Colorado UFO study for the Air Force, 1966 to 1968"],
 ["u2", "U-2 and OXCART", "intel", "CIA spy planes, 1955 on; the CIA says they explained many 1950s-60s sightings"],
-["nicap", "NICAP", "ufo", "Largest civilian UFO group, 1956 to 1980; ex-CIA director on its board"]
+["nicap", "NICAP", "ufo", "Largest civilian UFO group, 1956 to 1980; ex-CIA director on its board"],
+["ruppelt", "Edward Ruppelt", "ufo", "Blue Book's first chief (1951-53); coined 'UFO'; wrote the 1956 insider account, then recanted in 1960"],
+["sign", "Project Sign (1948-49)", "ufo", "The Air Force's first saucer study, at Wright Field; reportedly concluded the objects were interplanetary"],
+["grudge", "Project Grudge (1949-51)", "ufo", "Sign's successor; set out to explain reports away and was declared closed in 1949"],
+["estimate", "Estimate of the Situation (1948)", "ufo", "Project Sign's lost report, said to conclude the saucers were interplanetary; reportedly rejected and burned"],
+["twining", "Twining memo (1947)", "ufo", "Gen. Nathan Twining: the phenomenon 'is something real and not visionary or fictitious'"],
+["wash52", "Washington flap (1952)", "ufo", "Radar and visual sightings over the capital in July 1952; the Samford press conference"],
+["socorro", "Socorro 1964", "ufo", "Officer Lonnie Zamora's landed-craft report; left unexplained by Blue Book"],
+["swampgas", "Dexter-Hillsdale 1966", "ufo", "Michigan sightings; Hynek's 'swamp gas' remark led to hearings and the Condon study"],
+["cufos", "Center for UFO Studies", "ufo", "Hynek's independent research center, founded in 1973"],
+["steiner", "Rudolf Steiner", "occult", "Founder of anthroposophy; 'supersensible knowledge'; an influence on Hynek"],
+["ttbrown", "Thomas Townsend Brown", "ufo", "Inventor of 'electrogravitics' (the Biefeld-Brown effect); NICAP's first director"],
+["egrav", "Electrogravitics", "ufo", "Brown's claimed electricity-gravity link; a 1950s aerospace research boom"],
+["philexp", "Philadelphia Experiment", "strange", "Legend of a 1943 Navy invisibility test; popularized by Berlitz and William Moore (1979)"],
+["wmoore", "William L. Moore", "ufo", "Co-author of The Roswell Incident and The Philadelphia Experiment; admitted working with AFOSI"],
+["rmonroe", "Robert Monroe", "consc", "Radio executive; Journeys Out of the Body (1971); Hemi-Sync; founded the Monroe Institute"],
+["gateway", "Gateway Process report (1983)", "consc", "Army INSCOM assessment of the Monroe Gateway Experience by Lt. Col. Wayne McDonnell; page 25 missing"],
+["collins", "Collins Elite", "faith", "Alleged government group that concluded UFOs are demonic; single-source (Redfern, 2010)"],
+["redfern", "Nick Redfern", "ufo", "Author of Final Events (2010), the source of the Collins Elite story"],
+["nimitz", "Nimitz 'Tic Tac' (2004)", "ufo", "Navy pilots and radar crews off San Diego track an object nobody has explained"],
+["fravor", "David Fravor", "ufo", "Navy commander who chased the Tic Tac in November 2004"],
+["nyt2017", "NYT AATIP story (2017)", "media", "December 16, 2017: the Times reveals the Pentagon UFO program and publishes FLIR and GIMBAL"],
+["kean", "Leslie Kean", "media", "Journalist; co-author of the 2017 NYT story; long-time advocate of official openness on UFOs"],
+["pursue", "PURSUE (2026)", "intel", "Presidential Unsealing and Reporting System for UAP Encounters: rolling public release of UAP files from May 2026"],
 ].map(([id,label,g,about])=>({id,label,g,about}));
 const W='https://en.wikipedia.org/wiki/';
 const E=[
@@ -1684,7 +1707,54 @@ const E=[
 ["u2", "area51", "d", "The Groom Lake test site was built in 1955 for the U-2; the OXCART was tested there too.", "https://en.wikipedia.org/wiki/Area_51"],
 ["u2", "bluebook", "d", "The CIA's 1997 history says Blue Book investigators checked sightings against U-2 flights and gave the public natural explanations to protect the program. Its estimate that spy flights explained over half of late-1950s and 1960s reports is disputed.", "https://www.cia.gov/resources/csi/static/cia-role-study-UFOs.pdf"],
 ["nicap", "cia", "d", "Roscoe Hillenkoetter, the first Director of Central Intelligence, sat on NICAP's board of governors from 1957 to 1962.", "https://en.wikipedia.org/wiki/National_Investigations_Committee_On_Aerial_Phenomena"],
-["nicap", "bluebook", "d", "Under Donald Keyhoe, NICAP lobbied Congress for open hearings and attacked the Air Force's handling of Blue Book.", "https://en.wikipedia.org/wiki/National_Investigations_Committee_On_Aerial_Phenomena"]
+["nicap", "bluebook", "d", "Under Donald Keyhoe, NICAP lobbied Congress for open hearings and attacked the Air Force's handling of Blue Book.", "https://en.wikipedia.org/wiki/National_Investigations_Committee_On_Aerial_Phenomena"],
+["ruppelt", "bluebook", "d", "Ruppelt ran Grudge and then Project Blue Book from late 1951 to 1953, and named it.", "https://en.wikipedia.org/wiki/Edward_J._Ruppelt"],
+["ruppelt", "estimate", "p", "Ruppelt's 1956 book is the main source for the Estimate; Pentagon liaison Dewey Fournet also described it. No copy has surfaced.", "https://en.wikipedia.org/wiki/Project_Sign"],
+["ruppelt", "hynek", "d", "Ruppelt kept Hynek on as Blue Book's scientific consultant.", "https://en.wikipedia.org/wiki/J._Allen_Hynek"],
+["ruppelt", "wash52", "d", "Ruppelt ran Blue Book during the July 1952 Washington sightings and doubted the temperature-inversion explanation.", "https://en.wikipedia.org/wiki/1952_Washington,_D.C._UFO_incident"],
+["ruppelt", "nukes", "p", "Ruppelt's book noted reports clustering near atomic installations; a pattern in the reports, meaning unproven.", "https://en.wikipedia.org/wiki/The_Report_on_Unidentified_Flying_Objects"],
+["twining", "sign", "d", "Twining's September 1947 memo recommended the formal study that became Project Sign.", "https://en.wikipedia.org/wiki/Twining_memo"],
+["sign", "estimate", "p", "Sign's analysts reportedly wrote the 1948 Estimate; Cabell's documented November 1948 letter rejected the interplanetary idea.", "https://en.wikipedia.org/wiki/Project_Sign"],
+["sign", "grudge", "d", "Sign was renamed Grudge in February 1949.", "https://en.wikipedia.org/wiki/Project_Grudge"],
+["grudge", "bluebook", "d", "Grudge was rebuilt as Project Blue Book in March 1952.", "https://en.wikipedia.org/wiki/Project_Blue_Book"],
+["sign", "hynek", "d", "Hynek's consulting began with Project Sign in 1948.", "https://en.wikipedia.org/wiki/J._Allen_Hynek"],
+["wash52", "robertson", "d", "The 1952 Washington wave prompted the CIA study that led to the Robertson Panel.", "https://www.cia.gov/resources/csi/static/cia-role-study-UFOs.pdf"],
+["socorro", "hynek", "d", "Hynek investigated the Zamora case in person; Blue Book listed it as unexplained.", "https://en.wikipedia.org/wiki/Lonnie_Zamora_incident"],
+["swampgas", "hynek", "d", "Hynek's March 25, 1966 press conference offered 'swamp gas' for some of the Michigan lights.", "https://en.wikipedia.org/wiki/Michigan_%22swamp_gas%22_UFO_reports"],
+["swampgas", "condon", "d", "Gerald Ford's call for hearings led to the April 1966 House hearing and the Condon study.", "https://www.fordlibrarymuseum.gov/library/document/0054/4525586.pdf"],
+["cufos", "hynek", "d", "Hynek founded CUFOS in 1973 after Blue Book closed.", "https://en.wikipedia.org/wiki/Center_for_UFO_Studies"],
+["cufos", "closeenc", "d", "Hynek, as head of CUFOS, advised Spielberg's film and appears in it; the title is his term.", "https://en.wikipedia.org/wiki/Close_Encounters_of_the_Third_Kind"],
+["steiner", "hynek", "d", "Hynek's biographer Mark O'Connell documents his lifelong interest in Steiner's 'supersensible knowledge'.", "https://www.rollingstone.com/culture/culture-news/close-encounters-why-ufos-are-having-a-moment-200739/"],
+["steiner", "rosicrucians", "d", "Steiner wrote and lectured extensively on Rosicrucianism.", "https://en.wikipedia.org/wiki/Rudolf_Steiner"],
+["ttbrown", "nicap", "d", "Brown helped found NICAP in 1956 and was its first director until early 1957.", "https://en.wikipedia.org/wiki/Thomas_Townsend_Brown"],
+["ttbrown", "egrav", "d", "Brown coined 'electrogravitics'; tests attribute the thrust to ion wind, not gravity.", "https://en.wikipedia.org/wiki/Biefeld%E2%80%93Brown_effect"],
+["egrav", "skunkworks", "s", "Claims that electrogravitics went into black programs (e.g. the B-2) rest on LaViolette and Cook; no public evidence.", "https://en.wikipedia.org/wiki/United_States_gravity_control_propulsion_research"],
+["ttbrown", "michels", "d", "Jesse Michels's long video on Brown revived interest in his work.", "https://en.wikipedia.org/wiki/Thomas_Townsend_Brown"],
+["philexp", "ttbrown", "s", "Moore and Berlitz's 1979 book suggested Brown was involved; no evidence the experiment happened.", "https://en.wikipedia.org/wiki/Philadelphia_Experiment"],
+["wmoore", "philexp", "d", "Moore co-wrote The Philadelphia Experiment (1979) with Charles Berlitz.", "https://en.wikipedia.org/wiki/Philadelphia_Experiment"],
+["wmoore", "roswell", "d", "Moore co-wrote The Roswell Incident (1980), which revived the case.", "https://en.wikipedia.org/wiki/Roswell_incident"],
+["wmoore", "doty", "d", "Moore told MUFON in 1989 that he had worked with AFOSI's Richard Doty and helped feed disinformation to Paul Bennewitz.", "https://en.wikipedia.org/wiki/William_Moore_(ufologist)"],
+["wmoore", "mj12", "p", "The MJ-12 papers reached the public through Moore, Jaime Shandera and Stanton Friedman; the FBI and others judged them forgeries.", "https://en.wikipedia.org/wiki/Majestic_12"],
+["rmonroe", "monroe", "d", "Monroe founded the institute in 1971 and patented Hemi-Sync in 1975.", "https://en.wikipedia.org/wiki/Robert_Monroe"],
+["gateway", "monroe", "d", "The 1983 report assessed the Monroe Institute's Gateway Experience.", "https://www.cia.gov/readingroom/document/cia-rdp96-00788r001700210016-5"],
+["gateway", "stargate", "d", "Written for INSCOM's US Army Operational Group at Fort Meade, home of the remote-viewing unit; released in the CIA's Stargate collection in 2003.", "https://www.cia.gov/readingroom/document/cia-rdp96-00788r001700210016-5"],
+["gateway", "bentov", "d", "McDonnell built the report's model of consciousness on Itzhak Bentov's oscillation theories.", "https://www.cia.gov/readingroom/document/cia-rdp96-00788r001700210016-5"],
+["rmonroe", "mcmoneagle", "d", "Remote viewer Joseph McMoneagle trained at the institute and married Monroe's stepdaughter.", "https://en.wikipedia.org/wiki/Joseph_McMoneagle"],
+["collins", "redfern", "d", "The Collins Elite story originates in Redfern's Final Events (2010), from unnamed sources.", "https://en.wikipedia.org/wiki/Final_Events"],
+["collins", "parsons", "s", "Redfern's sources say the group formed partly in response to Parsons and Crowley's magic; no corroboration.", "https://en.wikipedia.org/wiki/Final_Events"],
+["collins", "elizondo", "p", "Elizondo says senior officials opposed UAP study as demonic; in 2026 he used the name 'Collins Elite' for them. Religious opposition is reported by several insiders; an organized group is unproven.", "https://premierchristianity.com/features/evidence-for-ufos-is-mounting-but-some-christians-worry-theyre-demonic-how-can-we-discern-the-truth/18112.article"],
+["collins", "skinwalker", "p", "AAWSAP's leaders say some officials objected to the Skinwalker Ranch work on religious grounds.", "https://en.wikipedia.org/wiki/Skinwalker_Ranch"],
+["collins", "keel", "d", "The demonic reading draws on Keel's 'ultraterrestrials' and Vallée's folklore parallels.", "https://en.wikipedia.org/wiki/Demonic_UFO_hypothesis"],
+["nimitz", "fravor", "d", "Fravor led the intercept on November 14, 2004 and has described it publicly since 2017.", "https://en.wikipedia.org/wiki/Tic_Tac_UFO"],
+["nimitz", "nyt2017", "d", "The Times published the Nimitz FLIR video and Fravor's account on December 16, 2017.", "https://en.wikipedia.org/wiki/Pentagon_UFO_videos"],
+["nyt2017", "aawsap", "d", "The story revealed the $22 million program (AATIP) begun in 2007.", "https://en.wikipedia.org/wiki/Advanced_Aerospace_Threat_Identification_Program"],
+["nyt2017", "elizondo", "d", "Elizondo, newly resigned, was a central source; Chris Mellon and Elizondo describe the release as a deliberate campaign.", "https://en.wikipedia.org/wiki/Luis_Elizondo"],
+["nyt2017", "ttsa", "d", "To The Stars launched in October 2017, weeks before the story, with Elizondo on board.", "https://en.wikipedia.org/wiki/To_the_Stars_(company)"],
+["kean", "nyt2017", "d", "Kean co-wrote the story with Helene Cooper and Ralph Blumenthal.", "https://en.wikipedia.org/wiki/Leslie_Kean"],
+["nyt2017", "reid", "d", "The story named Reid as the program's sponsor in the Senate.", "https://en.wikipedia.org/wiki/Advanced_Aerospace_Threat_Identification_Program"],
+["pursue", "aaro", "d", "PURSUE releases sit alongside AARO's historical records; the Pentagon points readers to both.", "https://war.gov/UFO/"],
+["pursue", "trump", "d", "Trump directed the release in February 2026; the first tranche came out May 8, 2026.", "https://opb.org/article/2026/05/08/pentagon-ufo-files"],
+["nimitz", "aaro", "d", "The Navy and later AARO classed the Nimitz FLIR object as unidentified.", "https://en.wikipedia.org/wiki/Tic_Tac_UFO"],
 ].map(([s,t,tier,note,src])=>({source:s,target:t,tier,note,src}));
 
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1841,7 +1911,7 @@ function renderBooks(){
 document.getElementById('bsort').addEventListener('change',e=>{bState.sort=e.target.value;renderBooks()});
 document.getElementById('bgrade').addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(!b)return;bState.g=b.dataset.bg;document.querySelectorAll('#bgrade [data-bg]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderBooks()});
 renderBooks();
-const TY={"robertson":"org","condon":"org","u2":"org","nicap":"org","wcc":"org","fireballs":"event","sekret":"work","rosicrucians":"org","hermetic":"idea","alchemy":"idea","emerald":"work","doreal":"work","adamkadmon":"idea","atlantis":"idea","platonism":"idea","mindwar":"work","templeset":"org","china":"org","reinc":"idea","survival":"idea","obes":"idea","lucid":"idea","orbs":"idea","ndes":"idea","jfkreport":"event","religion":"idea","vatican":"org","jesuits":"org","specola":"org","marian":"idea","ontoshock":"idea","vatarchive":"org","magenta":"event","ai":"idea","frontierlabs":"org","lavender":"org","recaptcha":"org","keyhole":"org","pokemongo":"org","survcap":"idea","google":"org","inqtel":"org","lifelog":"org","nsa":"org","qanon":"idea","8kun":"org","facebook":"org","cambanalytica":"org","grove":"org","manhattan":"event","protocols":"work","okhrana":"org","moon":"idea","ncl":"idea","abex":"idea","ccf":"org","moma":"org","scientology": "org", "theosophy": "org", "thule": "org", "britintel": "org", "nazi": "org", "cia": "org", "mkultra": "org", "paperclip": "org", "mossad": "org", "stargate": "org", "sol": "org", "contractors": "org", "skunkworks": "org", "northrop": "org", "area51": "org", "bluebook": "org", "aawsap": "org", "ttsa": "org", "esalen": "org", "arpanet": "org", "jpl": "org", "wired": "org", "thielcap": "org", "palantir": "org", "valar": "org", "medialab": "org", "hereticon": "org", "altright": "org", "arktos": "org", "gdead": "org", "lookout": "org", "newleft": "org", "cointelpro": "org", "nasa": "org", "atai": "org", "monroe": "org", "ions": "org", "ted": "org", "nine": "org", "roundtable": "org", "nso": "org", "blackcube": "org", "carbyne": "org", "lakam": "org", "numec": "org", "process": "org", "gladio": "org", "gladiob": "org", "nukes": "org", "ccru": "org", "urbanomic": "org", "aaro": "org", "uapda": "org", "pinegap": "org", "ciis": "org", "edgewood": "org", "laurel": "org", "samson": "org", "aoti": "org", "skinwalker": "org", "roswell": "event", "malmstrom": "event", "trinity": "event", "oswald": "event", "lavon": "event", "pagers": "event", "jakarta": "event", "fatima": "event", "rendlesham": "event", "acidtests": "event", "cryptids": "event", "olson": "event", "closeenc": "work", "agedisc": "work", "threebody": "work", "acim": "work", "mj12": "work", "seth": "work", "gnosis": "idea", "bookencounter": "idea", "vedanta": "idea", "tibet": "idea", "tulpa": "idea", "zen": "idea", "taoism": "idea", "sufism": "idea", "djinn": "idea", "dmt": "idea", "yogabeings": "idea", "nhi": "idea", "psionics": "idea", "greys": "idea", "kurzweil": "idea", "accel": "idea", "transhuman": "idea", "tescreal": "idea", "trickster": "idea", "ooo": "idea", "hyper": "idea", "darkenl": "idea", "meditation": "idea", "kundalini": "idea", "channeling": "idea", "retro": "idea", "block": "idea", "nonlocal": "idea", "subtle": "idea", "dreamyoga": "idea", "siddhi": "idea", "menippean": "idea", "eugenics": "idea", "highstrange": "idea", "idh": "idea", "mediumship": "idea", "timetravel": "idea", "hyperstition": "idea", "cave": "idea", "idealism": "idea", "neorat": "idea", "ion": "idea", "evergreens": "idea", "tank": "idea"};
+const TY={"sign":"org","grudge":"org","estimate":"work","twining":"work","wash52":"event","socorro":"event","swampgas":"event","cufos":"org","egrav":"idea","philexp":"idea","gateway":"work","collins":"org","nimitz":"event","nyt2017":"work","pursue":"org","robertson":"org","condon":"org","u2":"org","nicap":"org","wcc":"org","fireballs":"event","sekret":"work","rosicrucians":"org","hermetic":"idea","alchemy":"idea","emerald":"work","doreal":"work","adamkadmon":"idea","atlantis":"idea","platonism":"idea","mindwar":"work","templeset":"org","china":"org","reinc":"idea","survival":"idea","obes":"idea","lucid":"idea","orbs":"idea","ndes":"idea","jfkreport":"event","religion":"idea","vatican":"org","jesuits":"org","specola":"org","marian":"idea","ontoshock":"idea","vatarchive":"org","magenta":"event","ai":"idea","frontierlabs":"org","lavender":"org","recaptcha":"org","keyhole":"org","pokemongo":"org","survcap":"idea","google":"org","inqtel":"org","lifelog":"org","nsa":"org","qanon":"idea","8kun":"org","facebook":"org","cambanalytica":"org","grove":"org","manhattan":"event","protocols":"work","okhrana":"org","moon":"idea","ncl":"idea","abex":"idea","ccf":"org","moma":"org","scientology": "org", "theosophy": "org", "thule": "org", "britintel": "org", "nazi": "org", "cia": "org", "mkultra": "org", "paperclip": "org", "mossad": "org", "stargate": "org", "sol": "org", "contractors": "org", "skunkworks": "org", "northrop": "org", "area51": "org", "bluebook": "org", "aawsap": "org", "ttsa": "org", "esalen": "org", "arpanet": "org", "jpl": "org", "wired": "org", "thielcap": "org", "palantir": "org", "valar": "org", "medialab": "org", "hereticon": "org", "altright": "org", "arktos": "org", "gdead": "org", "lookout": "org", "newleft": "org", "cointelpro": "org", "nasa": "org", "atai": "org", "monroe": "org", "ions": "org", "ted": "org", "nine": "org", "roundtable": "org", "nso": "org", "blackcube": "org", "carbyne": "org", "lakam": "org", "numec": "org", "process": "org", "gladio": "org", "gladiob": "org", "nukes": "org", "ccru": "org", "urbanomic": "org", "aaro": "org", "uapda": "org", "pinegap": "org", "ciis": "org", "edgewood": "org", "laurel": "org", "samson": "org", "aoti": "org", "skinwalker": "org", "roswell": "event", "malmstrom": "event", "trinity": "event", "oswald": "event", "lavon": "event", "pagers": "event", "jakarta": "event", "fatima": "event", "rendlesham": "event", "acidtests": "event", "cryptids": "event", "olson": "event", "closeenc": "work", "agedisc": "work", "threebody": "work", "acim": "work", "mj12": "work", "seth": "work", "gnosis": "idea", "bookencounter": "idea", "vedanta": "idea", "tibet": "idea", "tulpa": "idea", "zen": "idea", "taoism": "idea", "sufism": "idea", "djinn": "idea", "dmt": "idea", "yogabeings": "idea", "nhi": "idea", "psionics": "idea", "greys": "idea", "kurzweil": "idea", "accel": "idea", "transhuman": "idea", "tescreal": "idea", "trickster": "idea", "ooo": "idea", "hyper": "idea", "darkenl": "idea", "meditation": "idea", "kundalini": "idea", "channeling": "idea", "retro": "idea", "block": "idea", "nonlocal": "idea", "subtle": "idea", "dreamyoga": "idea", "siddhi": "idea", "menippean": "idea", "eugenics": "idea", "highstrange": "idea", "idh": "idea", "mediumship": "idea", "timetravel": "idea", "hyperstition": "idea", "cave": "idea", "idealism": "idea", "neorat": "idea", "ion": "idea", "evergreens": "idea", "tank": "idea"};
 N.forEach(n=>n.t=TY[n.id]||'person');
 const TYL={person:'Person',org:'Group or program',event:'Event',idea:'Idea or tradition',work:'Work'};
 const byId=Object.fromEntries(N.map(n=>[n.id,n]));
@@ -2061,7 +2131,7 @@ render();
 </script>
 <script src="views.js?v=20261220i"></script>
 <script src="stars.js?v=7"></script>
-<script src="episodes.js?v=2026122016"></script>
+<script src="episodes.js?v=2026122017"></script>
 <script>
 {const S=window.SC;if(S){
 const {N,E,G,TYL,esc,byId}=S;
